@@ -70,9 +70,9 @@
     return d >= 2 && d <= 4 && (t < 12 || t > 14) ? 'przepisy' : 'przepisów';
   }
 
-  function disclaimer() {
+  function disclaimer(front) {
     return h('div', { class: 'discwrap' },
-      h('div', { class: 'disc' }, h('p', {}, h('b', {}, '💡 Dobrze wiedzieć: '), 'wartości kalorii, białka i witamin w aplikacji są orientacyjne, więc warto je samodzielnie sprawdzać. W sprawach zdrowotnych pomocny będzie szaman, wiedźma lub astrolog.')),
+      h('div', { class: 'disc' }, h('p', {}, h('b', {}, '💡 Dobrze wiedzieć: '), 'wartości kalorii, białka i witamin w aplikacji są orientacyjne, więc warto je samodzielnie sprawdzać. W sprawach zdrowotnych pomocny będzie ' + (front ? 'szaman, wiedźma lub astrolog.' : 'lekarz lub dietetyk.'))),
       h('p', { class: 'tagline' }, '🌍 OTWÓRZ SIĘ NA NOWE SMAKI!'),
       h('p', { class: 'sign' }, 'stworzone przez: aNitka ;)'));
   }
@@ -80,7 +80,7 @@
     put(h('h1', { class: 'center' }, 'Co dziś jemy?'), h('p', { class: 'muted center' }, 'Wybierz swoją drogę:'),
       h('div', { class: 'choices' }, choice('vegan'), choice('raw'), choice('veg'), choice('fruit')),
       installCard(),
-      disclaimer());
+      disclaimer(true));
   }
 
   /* ===== Start wybranej diety ===== */

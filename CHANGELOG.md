@@ -96,3 +96,6 @@
 
 ## v0.8.1
 - Żartobliwe zakończenie ramki „Dobrze wiedzieć” (na życzenie Anity): „szaman, wiedźma lub astrolog”.
+
+## v0.8.2
+- Żart o szamanie tylko na pierwszej stronie; w pozostałych miejscach znów „lekarz lub dietetyk”.
