@@ -8,11 +8,11 @@ WIW.imgs = {
   "url": "https://commons.wikimedia.org/wiki/File:20240815_Falafel_Plate_Restaurant_The_Hummusapiens_Berlin_anagoria.jpg"
  },
  "tile-veg": {
-  "title": "Eataly Las Vegas - Feb 2019 - Sarah Stierch 12.jpg",
-  "author": "Missvain",
-  "license": "CC BY 4.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Eataly_Las_Vegas_-_Feb_2019_-_Sarah_Stierch_12.jpg"
- },
+ "title": "2026-06-03 Quiche im Kaffeehaus Riquet.jpg",
+ "author": "Burkhard Mücke",
+ "license": "CC BY-SA 4.0",
+ "url": "https://commons.wikimedia.org/wiki/File:2026-06-03_Quiche_im_Kaffeehaus_Riquet.jpg"
+},
  "tile-fruit": {
   "title": "2019.06.06 Capital Pride Rooftop Rally, Washington, DC USA 2138 (48018755553).jpg",
   "author": "Ted Eytan",

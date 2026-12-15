@@ -86,3 +86,6 @@
 ## v0.7.4
 - Ikonki na kafelkach w białych kółkach, żeby były dobrze widoczne.
 - Nowe, apetyczniejsze zdjęcia dla weganina, wegetarianina i frutarianina.
+
+## v0.7.5
+- Nowe zdjęcie na kafelku wegetarianina (tarta z sałatką).
