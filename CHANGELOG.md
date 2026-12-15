@@ -14,3 +14,7 @@
 - 36 przepisów (18 wegańskich + 18 witariańskich).
 - Ekran startowy z dwoma dużymi panelami: Weganin / Witarianin.
 - Przygotowane miejsce na zdjęcia (zdjęcia w następnym kroku).
+
+## v0.2.1 – zdjęcia
+- Zdjęcia poglądowe do 16 dań (Wikimedia Commons, wolne licencje, autorzy w aplikacji i w CREDITS.md).
+- Zdjęcia na ekranie wyboru. Dania bez zdjęcia mają ikonę.

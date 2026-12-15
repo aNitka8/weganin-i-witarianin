@@ -42,8 +42,8 @@
 
   /* ===== Wybór: Weganin / Witarianin ===== */
   function pickPhoto(diet) {
-    var ids = Object.keys(WIW.imgs || {}).filter(function (i) { return WIW.recipes.some(function (r) { return r.id === i && r.diet === diet; }); });
-    return ids.length ? 'img/' + ids[Math.floor(Date.now() / 864e5) % ids.length] + '.jpg' : null;
+    var id = diet === 'vegan' ? 'v6' : 'r2';
+    return (WIW.imgs && WIW.imgs[id]) ? 'img/' + id + '.jpg' : null;
   }
   function choice(diet) {
     var d = WIW.diets[diet], ph = pickPhoto(diet), n = WIW.recipes.filter(function (r) { return r.diet === diet; }).length;
@@ -139,7 +139,7 @@
   function photo(r) {
     var c = WIW.imgs && WIW.imgs[r.id]; if (!c) return null;
     return h('figure', { class: 'photo' }, h('img', { src: 'img/' + r.id + '.jpg', alt: r.title }),
-      h('figcaption', {}, 'Zdjęcie: ' + c.author + ', ' + c.license + ', ', h('a', { href: c.url, target: '_blank', rel: 'noopener' }, 'Wikimedia Commons')));
+      h('figcaption', {}, 'Zdjęcie poglądowe: ' + c.author + ', ' + c.license + ', ', h('a', { href: c.url, target: '_blank', rel: 'noopener' }, 'Wikimedia Commons')));
   }
 
   /* ===== Zakupy ===== */
