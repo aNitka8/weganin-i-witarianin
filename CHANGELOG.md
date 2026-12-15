@@ -59,3 +59,6 @@
 
 ## v0.6.3
 - Hasło „STWORZONE DLA OSÓB Z OTWARTYM UMYSŁEM” wielkimi literami, czytelne, na dole pod ramką.
+
+## v0.6.4
+- Hasło na dole wielkimi literami w odręcznej czcionce (Caveat, wgrana do apki, licencja OFL), logo bez zmian.
