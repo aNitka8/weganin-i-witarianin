@@ -66,8 +66,8 @@
   }
   function disclaimer() {
     return h('div', { class: 'discwrap' },
-      h('p', { class: 'tagline' }, '🌍 Stworzone dla osób z otwartym umysłem'),
-      h('div', { class: 'disc' }, h('p', {}, h('b', {}, '💡 Dobrze wiedzieć: '), 'wartości kalorii, białka i witamin w aplikacji są orientacyjne, więc warto je samodzielnie sprawdzać. W sprawach zdrowotnych pomocny będzie lekarz lub dietetyk.')));
+      h('div', { class: 'disc' }, h('p', {}, h('b', {}, '💡 Dobrze wiedzieć: '), 'wartości kalorii, białka i witamin w aplikacji są orientacyjne, więc warto je samodzielnie sprawdzać. W sprawach zdrowotnych pomocny będzie lekarz lub dietetyk.')),
+      h('p', { class: 'tagline' }, '🌍 STWORZONE DLA OSÓB Z OTWARTYM UMYSŁEM'));
   }
   function viewChoose() {
     put(h('h1', { class: 'center' }, 'Co dziś jemy?'), h('p', { class: 'muted center' }, 'Wybierz swoją drogę:'),

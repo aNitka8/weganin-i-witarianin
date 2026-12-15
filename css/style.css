@@ -190,3 +190,8 @@ html[data-mode="dark"] .disc { background: var(--surface2); border-color: var(--
 .tagline { font-family: "Caveat", "Segoe Script", "Brush Script MT", cursive; font-size: 2rem; line-height: 1.2; text-align: center; color: var(--primary); margin: .4rem 0 .8rem; font-weight: 700; }
 .discwrap .disc { margin: 0; }
 @media (max-width: 380px) { .tagline { font-size: 1.7rem; } }
+
+/* v0.6.3: hasło wielkimi literami, czytelne, na dole */
+.tagline { font-family: var(--font); font-size: 1.15rem; font-weight: 800; letter-spacing: .06em; line-height: 1.35; text-transform: uppercase; margin: 1.1rem 0 .4rem; }
+.discwrap .disc { margin-bottom: 0; }
+@media (max-width: 380px) { .tagline { font-size: 1rem; } }

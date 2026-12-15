@@ -56,3 +56,6 @@
 
 ## v0.6.2
 - Hasło „Stworzone dla osób z otwartym umysłem” wyróżnione: duże, w czcionce jak „Home”, w kolorze diety.
+
+## v0.6.3
+- Hasło „STWORZONE DLA OSÓB Z OTWARTYM UMYSŁEM” wielkimi literami, czytelne, na dole pod ramką.
