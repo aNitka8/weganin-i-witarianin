@@ -108,7 +108,8 @@
       } }, c);
     }));
     var search = h('input', { type: 'search', class: 'inp', placeholder: 'Szukaj przepisu lub składnika…', value: S.q, oninput: function (e) { S.q = e.target.value; draw(); } });
-    put(h('h1', {}, 'Przepisy: ' + D().name), search, chips, box);
+    put(h('h1', {}, 'Przepisy: ' + D().name), search,
+      h('button', { class: 'btn ghost', onclick: function () { var l = recipes(); go('#/recipe/' + l[Math.floor(Math.random() * l.length)].id); } }, '🎲 Wylosuj przepis'), chips, box);
     draw();
   }
   function viewRecipe(id) {

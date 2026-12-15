@@ -26,3 +26,7 @@
 
 ## v0.3.1 – zdjęcia do nowych dań
 - Zdjęcia do 7 dań wegetariańskich i 3 frutariańskich (razem 27 dań ze zdjęciem).
+
+## v0.4.0 – 96 przepisów
+- Po 10 nowych przepisów w każdej diecie: weganin i witarianin 28, wegetarianin i frutarianin 20 (razem 96).
+- Przycisk „Wylosuj przepis”.
