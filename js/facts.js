@@ -1,5 +1,6 @@
 /* Wiedza oparta na źródłach + orientacyjne źródła witamin i minerałów w przepisach */
 WIW.sources = [
+  ['Rozporządzenie UE 1169/2011: dzienne wartości referencyjne', 'https://eur-lex.europa.eu/eli/reg/2011/1169/oj/pol'],
   ['Academy of Nutrition and Dietetics (2025): diety wegetariańskie i wegańskie dla dorosłych', 'https://pubmed.ncbi.nlm.nih.gov/39923894/'],
   ['Przegląd: składniki odżywcze w dietach wegetariańskich (B12, D, omega-3, wapń, żelazo, cynk)', 'https://pubmed.ncbi.nlm.nih.gov/21139125/'],
   ['Health Canada: uwagi do diet wegetariańskich', 'https://www.canada.ca/en/health-canada/services/food-guide/explore/dietary-guidelines/applying/considerations-vegetarian-diets.html'],

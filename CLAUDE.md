@@ -11,3 +11,6 @@ Właścicielka: Anita (nietechniczna, po polsku, prosto). Rób sama, nie każ je
 
 ## Wygląd
 - Firmowy kolor Anity: turkus `#1c6f7a` (nagłówek) i tło w kratkę `#eef0ed`, jak na stronie home-projekt. Stosować we wszystkich jej apkach.
+
+## Licznik
+- `js/foods.js`: produkty (na 100 g) i gramy składników przepisów (`WIW.grams`). Nowy przepis wymaga wpisu. `WIW.nutri` i `WIW.macro` nie są już wyświetlane.

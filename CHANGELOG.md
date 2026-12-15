@@ -102,3 +102,8 @@
 
 ## v0.8.3
 - „Szaman, Wiedźma lub Astrolog” z wielkich liter, pierwsze litery pogrubione.
+
+## v0.9.0
+- Licznik dnia: kalorie, białko, tłuszcz, węglowodany, cukry, błonnik, witaminy i minerały; własne cele.
+- Wartości wszystkich 124 przepisów liczone z gramatury składników (`js/foods.js`).
+- Plan tygodnia przeniesiony na stronę działu (kafelek „Plan”).
