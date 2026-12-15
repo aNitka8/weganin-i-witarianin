@@ -64,11 +64,16 @@
       h('p', {}, ios ? 'W Safari kliknij przycisk „Udostępnij” (kwadrat ze strzałką), potem „Do ekranu początkowego”.' : 'Kliknij przycisk poniżej. Gdyby nic się nie stało: w menu przeglądarki (⋮) wybierz „Dodaj do ekranu głównego”.'),
       h('button', { class: 'btn', id: 'instBtn', style: deferred || ios ? null : '', onclick: function () { if (deferred) { deferred.prompt(); } else toast('Użyj menu przeglądarki ⋮ → Dodaj do ekranu głównego'); } }, 'Dodaj na ekran główny'));
   }
+  function disclaimer() {
+    return h('div', { class: 'disc' },
+      h('p', {}, h('b', {}, '⚠️ Ważne: '), 'Porady w tej aplikacji mają charakter ogólny i nie zastępują lekarza ani dietetyka. Wartości kalorii, białka i witamin są orientacyjne. Sprawdzaj je samodzielnie i w razie wątpliwości skonsultuj się ze specjalistą.'),
+      h('p', { class: 'open' }, '🌍 Stworzone dla osób z otwartym umysłem.'));
+  }
   function viewChoose() {
     put(h('h1', { class: 'center' }, 'Co dziś jemy?'), h('p', { class: 'muted center' }, 'Wybierz swoją drogę:'),
       h('div', { class: 'choices' }, choice('vegan'), choice('raw'), choice('veg'), choice('fruit')),
       installCard(),
-      h('p', { class: 'foot' }, 'Kuchnia Home Projekt · Anita Uchnast-Klimczyk · Porady mają charakter ogólny i nie zastępują lekarza ani dietetyka.'));
+      disclaimer());
   }
 
   /* ===== Start wybranej diety ===== */
@@ -85,7 +90,7 @@
         quick('🔍', 'Czy mogę to zjeść?', 'Sprawdź składniki', '#/check'),
         quick('💡', 'Wiedza', 'Zasady i porady', '#/know')),
       h('button', { class: 'btn ghost block', onclick: function () { go('#/'); } }, '↩ Zmień dietę'),
-      h('p', { class: 'foot' }, 'Kuchnia Home Projekt · Anita Uchnast-Klimczyk · Porady mają charakter ogólny i nie zastępują lekarza ani dietetyka.'));
+      disclaimer());
   }
   function quick(ico, t, sub, href) {
     return h('a', { class: 'qtile', href: href }, h('span', { class: 'qi' }, ico), h('b', {}, t), h('small', {}, sub));
@@ -164,6 +169,18 @@
       return a[1].some(function (w) { return txt.indexOf(w) >= 0; });
     }).map(function (a) { return a[0]; });
   }
+  function vitsOf(r) {
+    var txt = ' ' + r.ing.join(' , ').toLowerCase() + ' ';
+    var vegan = r.diet !== 'veg';
+    var out = [];
+    WIW.nutrientTags.forEach(function (t) {
+      if (vegan && (t[0] === 'B12' || t[0] === 'jod')) return;
+      var c = 0; t[1].forEach(function (w) { if (txt.indexOf(w) >= 0) c++; });
+      if (c) out.push([t[0], c]);
+    });
+    out.sort(function (a, b) { return b[1] - a[1]; });
+    return out.slice(0, 6).map(function (x) { return x[0]; });
+  }
   function shareText(r, n) {
     return r.title + ' (' + n + ' por.)\n\nSkładniki:\n- ' + r.ing.map(function (i) { return scaleIng(i, n / r.serv); }).join('\n- ') + '\n\nPrzygotowanie:\n' + r.steps.map(function (x, i) { return (i + 1) + '. ' + x; }).join('\n') + '\n\nZ aplikacji Kuchnia Home Projekt';
   }
@@ -188,6 +205,7 @@
         h('div', { class: 'stepper' }, h('button', { 'aria-label': 'Mniej porcji', onclick: function () { portions[id] = Math.max(1, n - 1); viewRecipe(id); } }, '−'), h('span', {}, n + (n === 1 ? ' porcja' : (n < 5 ? ' porcje' : ' porcji'))), h('button', { 'aria-label': 'Więcej porcji', onclick: function () { portions[id] = Math.min(24, n + 1); viewRecipe(id); } }, '+')),
         nu ? h('span', { class: 'nutri' }, '≈ ' + nu[0] + ' kcal · ' + nu[1] + ' g białka / porcja') : null),
       al.length ? h('p', { class: 'alerg' }, '⚠️ Może zawierać: ' + al.join(', ')) : null,
+      vitsOf(r).length ? h('p', { class: 'vit' }, h('b', {}, '🔬 Bogate źródło (orientacyjnie): '), vitsOf(r).join(', '), h('small', {}, ' · wartości szacunkowe, sprawdzaj samodzielnie')) : null,
       h('h2', {}, 'Składniki'),
       h('ul', { class: 'ing' }, r.ing.map(function (i) { return h('li', {}, scaleIng(i, n / r.serv)); })),
       h('button', { class: 'btn', onclick: function () {
@@ -287,7 +305,8 @@
       WIW.knowledge[S.diet].map(function (b) {
         return h('section', { class: 'kcard' }, h('h2', {}, b.ico + ' ' + b.t), h('ul', {}, b.items.map(function (i) { return h('li', {}, i); })));
       }),
-      h('p', { class: 'foot' }, 'To ogólne informacje, nie porada medyczna. Przy chorobach, ciąży lub dzieciach porozmawiaj z lekarzem lub dietetykiem.'));
+      h('h2', {}, '📚 Źródła'), h('ul', { class: 'src' }, WIW.sources.map(function (x) { return h('li', {}, h('a', { href: x[1], target: '_blank', rel: 'noopener' }, x[0])); })),
+      disclaimer());
   }
 
 

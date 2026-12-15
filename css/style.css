@@ -161,3 +161,21 @@ html[data-mode="dark"] .stepper button, html[data-mode="dark"] .btn { color: #ff
 @media (max-width: 480px) { .logo .k1, .logo .k1b { font-size: 1.7rem; } .logo .k2 { font-size: .8rem; letter-spacing: .12em; } }
 @media (max-width: 380px) { .logo .k1, .logo .k1b { font-size: 1.45rem; } .logo .k2 { font-size: .7rem; letter-spacing: .08em; } .logo { column-gap: .25rem; } }
 @media (max-width: 380px) { .top { padding: .5rem .55rem; gap: .25rem; } .logo .k1, .logo .k1b { font-size: 1.35rem; } .logo .k2 { letter-spacing: .05em; } }
+
+/* ===== v0.6: kompaktowy wybór diet, wyraźne ostrzeżenie, witaminy ===== */
+.choices { grid-template-columns: 1fr 1fr !important; gap: .6rem; margin: .6rem 0; }
+.choice { min-height: 118px; border-radius: 18px; }
+.choice .ctext { min-height: 118px; padding: .7rem .8rem; gap: .1rem; }
+.choice .cico { font-size: 1.6rem; }
+.choice b { font-size: 1.25rem; }
+.choice small { display: none; }
+.choice em { font-size: .8rem; margin-top: .1rem; }
+@media (min-width: 640px) { .choice, .choice .ctext { min-height: 160px; } .choice small { display: block; font-size: .85rem; } .choice b { font-size: 1.5rem; } }
+h1.center { margin: .2rem 0; font-size: 1.4rem; } p.center { margin: 0 0 .3rem; }
+.disc { background: #fff4d6; border: 2px solid #e0a800; color: #4a3500; border-radius: 16px; padding: .8rem 1rem; margin: 1.2rem 0 .5rem; font-size: .92rem; }
+.disc p { margin: .2rem 0; }
+.disc .open { font-weight: 800; text-align: center; margin-top: .5rem; }
+html[data-mode="dark"] .disc { background: #4a3d10; border-color: #c99700; color: #ffe9a8; }
+.vit { background: var(--surface2); border-radius: 12px; padding: .5rem .8rem; font-size: .9rem; margin: .4rem 0; }
+.vit small { color: var(--muted); }
+.src { padding-left: 1.2rem; font-size: .9rem; } .src a { color: var(--primary); }

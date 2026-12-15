@@ -43,3 +43,10 @@
 
 ## v0.5.2 – logo w barwach firmy
 - „Kuchnia” zielone, „Home” żółte (jak w apce do angielskiego), „PROJEKT” białe.
+
+## v0.6.0 – wiedza ze źródeł, witaminy, 124 przepisy
+- Zweryfikowana wiedza o 4 dietach (Academy of Nutrition and Dietetics 2025, badania nad dietą surową, Cleveland Clinic) + lista źródeł w zakładce Wiedza.
+- Przy przepisach „Bogate źródło” witamin i minerałów (orientacyjnie).
+- Wyraźna ramka z ostrzeżeniem i napisem „Stworzone dla osób z otwartym umysłem”.
+- Kompaktowy ekran wyboru diet (wszystkie 4 widoczne na telefonie).
+- 28 nowych przepisów, w tym kategorie Napoje oraz Sosy i dipy. Razem 124 (32 / 32 / 30 / 30).
