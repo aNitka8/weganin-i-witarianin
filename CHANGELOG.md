@@ -18,3 +18,8 @@
 ## v0.2.1 – zdjęcia
 - Zdjęcia poglądowe do 16 dań (Wikimedia Commons, wolne licencje, autorzy w aplikacji i w CREDITS.md).
 - Zdjęcia na ekranie wyboru. Dania bez zdjęcia mają ikonę.
+
+## v0.3.0 – wegetarianin i frutarianin
+- Dwie nowe diety z własnymi kolorami: Wegetarianin (10 przepisów) i Frutarianin (10 przepisów).
+- Ekran wyboru ma 4 panele, przełącznik u góry ma 4 ikony.
+- Sprawdzanie składników dla każdej z 4 diet. Nowa wiedza dla obu diet.

@@ -4,7 +4,7 @@
   var KEY = 'wiw-v1';
   var S = { diet: 'vegan', shop: [], fav: [], q: '', cat: 'Wszystkie' };
   try { var saved = JSON.parse(localStorage.getItem(KEY)); if (saved) for (var k in saved) S[k] = saved[k]; } catch (e) {}
-  if (S.diet !== 'vegan' && S.diet !== 'raw') S.diet = 'vegan';
+  if (!WIW.diets[S.diet]) S.diet = 'vegan';
   function save() { try { localStorage.setItem(KEY, JSON.stringify({ diet: S.diet, shop: S.shop, fav: S.fav })); } catch (e) {} }
 
   function h(tag, attrs) {
@@ -36,14 +36,13 @@
   }
   function applyDiet() {
     document.documentElement.setAttribute('data-diet', S.diet);
-    document.getElementById('swVegan').classList.toggle('on', S.diet === 'vegan');
-    document.getElementById('swRaw').classList.toggle('on', S.diet === 'raw');
+    Array.prototype.forEach.call(document.querySelectorAll('#sw button'), function (b) { b.classList.toggle('on', b.getAttribute('data-diet') === S.diet); });
   }
 
   /* ===== Wybór: Weganin / Witarianin ===== */
   function pickPhoto(diet) {
-    var id = diet === 'vegan' ? 'v6' : 'r2';
-    return (WIW.imgs && WIW.imgs[id]) ? 'img/' + id + '.jpg' : null;
+    var id = { vegan: 'v6', raw: 'r2' }[diet];
+    return (id && WIW.imgs && WIW.imgs[id]) ? 'img/' + id + '.jpg' : null;
   }
   function choice(diet) {
     var d = WIW.diets[diet], ph = pickPhoto(diet), n = WIW.recipes.filter(function (r) { return r.diet === diet; }).length;
@@ -54,7 +53,7 @@
   }
   function viewChoose() {
     put(h('h1', { class: 'center' }, 'Co dziś jemy?'), h('p', { class: 'muted center' }, 'Wybierz swoją drogę:'),
-      h('div', { class: 'choices' }, choice('vegan'), choice('raw')),
+      h('div', { class: 'choices' }, choice('vegan'), choice('raw'), choice('veg'), choice('fruit')),
       h('p', { class: 'foot' }, 'Weganin i witarianin · Anita Uchnast-Klimczyk · Porady mają charakter ogólny i nie zastępują lekarza ani dietetyka.'));
   }
 
@@ -62,7 +61,6 @@
   function viewHome() {
     var d = D(), list = recipes();
     var day = list[Math.floor(Date.now() / 864e5) % list.length];
-    var other = S.diet === 'vegan' ? 'raw' : 'vegan';
     put(
       h('div', { class: 'hero' }, h('div', { class: 'big' }, d.ico), h('h1', {}, d.name), h('p', {}, d.lead)),
       h('h2', {}, 'Przepis na dziś'),
@@ -72,7 +70,7 @@
         quick('🛒', 'Zakupy', shopLeft() + ' do kupienia', '#/shop'),
         quick('🔍', 'Czy mogę to zjeść?', 'Sprawdź składniki', '#/check'),
         quick('💡', 'Wiedza', 'Zasady i porady', '#/know')),
-      h('button', { class: 'btn ghost block', onclick: function () { setDiet(other); } }, 'Przełącz na: ' + WIW.diets[other].ico + ' ' + WIW.diets[other].name),
+      h('button', { class: 'btn ghost block', onclick: function () { go('#/'); } }, '↩ Zmień dietę'),
       h('p', { class: 'foot' }, 'Weganin i witarianin · Anita Uchnast-Klimczyk · Porady mają charakter ogólny i nie zastępują lekarza ani dietetyka.'));
   }
   function quick(ico, t, sub, href) {
@@ -162,7 +160,7 @@
 
   /* ===== Czy mogę to zjeść? ===== */
   var EXC = ['roślinn', 'wegańsk', 'sojow', 'owsian', 'migdałow', 'kokosow', 'ryżow', 'orzech', 'palmow', 'kakaow', 'agaw', 'daktylow', 'klonow', 'nerkowc', 'sezamow', 'ciecierzyc'];
-  var SOFT = ['nabiał', 'miód', 'produkt pszczeli'];
+  var VEG_OK = ['nabiał', 'jajka', 'zwykle zawiera jajka', 'miód', 'produkt pszczeli', 'wosk pszczeli'];
   function analyze(text, diet) {
     var items = text.toLowerCase().split(/[,;\n]+/).map(function (s) { return s.trim(); }).filter(Boolean);
     var bad = [], seen = {};
@@ -171,13 +169,16 @@
       var padded = ' ' + it + ' ';
       var found = null;
       WIW.animal.some(function (a) {
-        if (padded.indexOf(a[0]) >= 0) {
-          if (hasExc && (a[1].indexOf('nabiał') === 0 || a[1] === 'miód')) return false;
-          found = ['animal', a[1]]; return true;
-        }
+        if (padded.indexOf(a[0]) < 0) return false;
+        if (hasExc && (a[1].indexOf('nabiał') === 0 || a[1] === 'miód')) return false;
+        if (diet === 'veg' && VEG_OK.some(function (v) { return a[1].indexOf(v) === 0; })) return false;
+        found = ['animal', a[1]]; return true;
       });
-      if (!found && diet === 'raw') {
+      if (!found && (diet === 'raw' || diet === 'fruit')) {
         WIW.cooked.some(function (a) { if (padded.indexOf(a[0]) >= 0) { found = ['cooked', a[1]]; return true; } });
+      }
+      if (!found && diet === 'fruit') {
+        WIW.notfruit.some(function (a) { if (padded.indexOf(a[0]) >= 0) { found = ['notfruit', a[1]]; return true; } });
       }
       if (found) { var key = it + found[1]; if (!seen[key]) { seen[key] = 1; bad.push({ item: it, kind: found[0], why: found[1] }); } }
     });
@@ -191,6 +192,7 @@
       if (!r.n) { add(out, h('p', { class: 'muted' }, 'Wpisz najpierw jakieś składniki.')); return; }
       var animal = r.bad.filter(function (b) { return b.kind === 'animal'; });
       var cooked = r.bad.filter(function (b) { return b.kind === 'cooked'; });
+      var notfruit = r.bad.filter(function (b) { return b.kind === 'notfruit'; });
       if (!r.bad.length) {
         add(out, h('div', { class: 'verdict ok' }, '✅ Nie znalazłam niczego zakazanego.'),
           h('p', { class: 'muted' }, 'To szybka kontrola po słowach. Zawsze sprawdź też całą etykietę (np. „ślady mleka”, aromaty, E-dodatki).'));
@@ -199,6 +201,7 @@
       add(out, h('div', { class: 'verdict no' }, '⚠️ To raczej nie dla: ' + D().name));
       if (animal.length) add(out, h('h3', {}, 'Składniki odzwierzęce'), h('ul', { class: 'bad' }, animal.map(function (b) { return h('li', {}, h('b', {}, b.item), ' – ' + b.why); })));
       if (cooked.length) add(out, h('h3', {}, 'Obrobione cieplnie lub przetworzone'), h('ul', { class: 'bad' }, cooked.map(function (b) { return h('li', {}, h('b', {}, b.item), ' – ' + b.why); })));
+      if (notfruit.length) add(out, h('h3', {}, 'To nie owoc, orzech ani nasiono'), h('ul', { class: 'bad' }, notfruit.map(function (b) { return h('li', {}, h('b', {}, b.item), ' – ' + b.why); })));
       add(out, h('p', { class: 'muted' }, 'To szybka kontrola po słowach, nie 100% pewność. Przy wątpliwościach sprawdź etykietę.'));
     }
     put(h('h1', {}, 'Czy mogę to zjeść?'), h('p', { class: 'muted' }, 'Sprawdzam dla: ' + D().ico + ' ' + D().name + '. Zmienisz to przyciskiem u góry.'),
@@ -222,8 +225,10 @@
     Array.prototype.forEach.call(document.querySelectorAll('#tabs a'), function (a) { a.classList.toggle('on', a.getAttribute('data-t') === TAB[v]); });
     ({ '': viewChoose, home: viewHome, recipes: viewRecipes, recipe: function () { viewRecipe(p[1]); }, shop: viewShop, check: viewCheck, know: viewKnow }[v] || viewChoose)();
   }
-  document.getElementById('swVegan').onclick = function () { setDiet('vegan'); };
-  document.getElementById('swRaw').onclick = function () { setDiet('raw'); };
+  var sw = document.getElementById('sw');
+  Object.keys(WIW.diets).forEach(function (k) {
+    sw.appendChild(h('button', { 'data-diet': k, title: WIW.diets[k].name, onclick: function () { setDiet(k); } }, h('span', {}, WIW.diets[k].ico), h('em', {}, ' ' + WIW.diets[k].name)));
+  });
   window.addEventListener('hashchange', route);
   applyDiet(); route();
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) navigator.serviceWorker.register('sw.js').catch(function () {});

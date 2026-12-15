@@ -1,6 +1,6 @@
 # Weganin i witarianin
 
-Aplikacja w dwóch częściach: **Weganin** 🌱 i **Witarianin** 🥕 (dieta surowa). Po polsku, na telefon i komputer.
+Aplikacja w czterech częściach: **Weganin** 🌱, **Witarianin** 🥕 (surowa), **Wegetarianin** 🧀 i **Frutarianin** 🍎. Po polsku, na telefon i komputer.
 
 ## Co umie (v0.1)
 - 16 przepisów (8 wegańskich, 8 witariańskich) z wyszukiwarką, kategoriami i ulubionymi

@@ -108,3 +108,14 @@ textarea.inp { resize: vertical; margin-bottom: .7rem; }
 .photo { margin: .3rem 0 .8rem; }
 .photo img { width: 100%; max-height: 320px; object-fit: cover; border-radius: 18px; display: block; box-shadow: var(--shadow); }
 .photo figcaption { font-size: .72rem; color: var(--muted); margin-top: .3rem; }
+
+/* ===== v0.3: wegetarianin i frutarianin ===== */
+[data-diet="veg"] { --bg: #eef3fa; --surface: #fbfdff; --surface2: #dde8f6; --line: #cbdaf0; --primary: #2f6fb3; --top: #1f4f86; --hero1: #4a8fd4; --hero2: #2f6fb3; --text: #14212e; --muted: #4a5d72; }
+[data-diet="fruit"] { --bg: #fdf0f3; --surface: #fffafb; --surface2: #f9dde5; --line: #f2cad6; --primary: #c2385a; --top: #8f2342; --hero1: #e0668a; --hero2: #c2385a; --text: #2b1219; --muted: #6e4a55; }
+.choice.veg { background: linear-gradient(135deg, #4a8fd4, #1f4f86); }
+.choice.fruit { background: linear-gradient(135deg, #e0668a, #8f2342); }
+.choice { min-height: 190px; } .choice .ctext { min-height: 190px; }
+.switch { max-width: 100%; }
+.switch button em { font-style: normal; }
+@media (max-width: 640px) { .switch button em { display: none; } .switch button { padding: .35rem .55rem; font-size: 1.1rem; } .switch button.on em { display: inline; font-size: .8rem; } }
+@media (min-width: 640px) { .choices { grid-template-columns: 1fr 1fr; } }
