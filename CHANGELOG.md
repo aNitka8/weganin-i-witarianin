@@ -93,3 +93,6 @@
 ## v0.8.0
 - Nagłówek w firmowym turkusie HOME PROJEKT (#1c6f7a) we wszystkich działach.
 - Tło w kratkę jak na stronie firmowej.
+
+## v0.8.1
+- Żartobliwe zakończenie ramki „Dobrze wiedzieć” (na życzenie Anity): „szaman, wiedźma lub astrolog”.

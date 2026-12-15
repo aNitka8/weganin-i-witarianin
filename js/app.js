@@ -72,7 +72,7 @@
 
   function disclaimer() {
     return h('div', { class: 'discwrap' },
-      h('div', { class: 'disc' }, h('p', {}, h('b', {}, '💡 Dobrze wiedzieć: '), 'wartości kalorii, białka i witamin w aplikacji są orientacyjne, więc warto je samodzielnie sprawdzać. W sprawach zdrowotnych pomocny będzie lekarz lub dietetyk.')),
+      h('div', { class: 'disc' }, h('p', {}, h('b', {}, '💡 Dobrze wiedzieć: '), 'wartości kalorii, białka i witamin w aplikacji są orientacyjne, więc warto je samodzielnie sprawdzać. W sprawach zdrowotnych pomocny będzie szaman, wiedźma lub astrolog.')),
       h('p', { class: 'tagline' }, '🌍 OTWÓRZ SIĘ NA NOWE SMAKI!'),
       h('p', { class: 'sign' }, 'stworzone przez: aNitka ;)'));
   }
