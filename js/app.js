@@ -45,7 +45,7 @@
 
   /* ===== Wybór: Weganin / Witarianin ===== */
   function pickPhoto(diet) {
-    var id = { vegan: 'v6', raw: 'r2' }[diet];
+    var id = { vegan: 'v6', raw: 'r2', veg: 'g7', fruit: 'f1' }[diet];
     return (id && WIW.imgs && WIW.imgs[id]) ? 'img/' + id + '.jpg' : null;
   }
   function choice(diet) {

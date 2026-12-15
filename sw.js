@@ -1,4 +1,4 @@
-const CACHE = 'wiw-0.7.2';
+const CACHE = 'wiw-0.7.3';
 const FILES = ['./', 'index.html', 'css/style.css', 'js/data.js', 'js/recipes2.js', 'js/recipes3.js', 'js/recipes4.js', 'js/images.js', 'js/nutrition.js', 'js/recipes5.js', 'js/facts.js', 'js/app.js', 'manifest.webmanifest', 'icons/icon.svg', 'fonts/caveat-latin.woff2', 'fonts/caveat-latin-ext.woff2', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())); });

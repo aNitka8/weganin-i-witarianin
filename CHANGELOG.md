@@ -78,3 +78,7 @@
 
 ## v0.7.2
 - Podpis: „stworzone przez: aNitka ;)”.
+
+## v0.7.3
+- Zdjęcia posiłków na wszystkich 4 kafelkach na pierwszej stronie, wyraźniej widoczne.
+- Trochę mniejsze hasło „OTWÓRZ SIĘ NA NOWE SMAKI!”.
