@@ -88,3 +88,23 @@ textarea.inp { resize: vertical; margin-bottom: .7rem; }
 .foot { color: var(--muted); font-size: .8rem; text-align: center; margin: 1.5rem 0 0; }
 .toast { position: fixed; left: 50%; bottom: 5.5rem; transform: translateX(-50%); background: #14261b; color: #fff; padding: .6rem 1rem; border-radius: 999px; z-index: 30; font-weight: 700; }
 @media (max-width: 480px) { .top { padding: .5rem .8rem; } .logo .l1, .logo .l3 { font-size: 1.15rem; } .switch button { padding: .35rem .6rem; font-size: .8rem; } }
+
+/* ===== v0.2: wybór diety, zdjęcia ===== */
+.center { text-align: center; }
+.choices { display: grid; gap: 1rem; margin: 1rem 0; }
+.choice { position: relative; display: block; width: 100%; min-height: 220px; border: 0; padding: 0; border-radius: 24px; overflow: hidden; cursor: pointer; text-align: left; color: #fff; font: inherit; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+.choice.vegan { background: linear-gradient(135deg, #3d9a63, #1f5a3a); }
+.choice.raw { background: linear-gradient(135deg, #f2994a, #b8520f); }
+.choice .cphoto { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: .55; transition: transform .4s; }
+.choice:hover .cphoto { transform: scale(1.05); }
+.choice .cshade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.6)); }
+.choice .ctext { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: .25rem; min-height: 220px; padding: 1.2rem; }
+.choice .cico { font-size: 2.4rem; line-height: 1; }
+.choice b { font-size: 1.9rem; }
+.choice small { color: #fff; font-size: .95rem; opacity: .95; max-width: 34em; }
+.choice em { font-style: normal; font-weight: 800; margin-top: .3rem; }
+@media (min-width: 640px) { .choices { grid-template-columns: 1fr 1fr; } }
+.rimg { width: 64px; height: 64px; border-radius: 14px; object-fit: cover; flex: none; background: var(--surface2); }
+.photo { margin: .3rem 0 .8rem; }
+.photo img { width: 100%; max-height: 320px; object-fit: cover; border-radius: 18px; display: block; box-shadow: var(--shadow); }
+.photo figcaption { font-size: .72rem; color: var(--muted); margin-top: .3rem; }

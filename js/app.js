@@ -32,7 +32,7 @@
   function recipes() { return WIW.recipes.filter(function (r) { return r.diet === S.diet; }); }
 
   function setDiet(d) {
-    S.diet = d; S.cat = 'Wszystkie'; S.q = ''; save(); applyDiet(); route();
+    S.diet = d; S.cat = 'Wszystkie'; S.q = ''; save(); applyDiet(); if (location.hash.replace(/^#\/?/, '') === '') go('#/home'); else route();
   }
   function applyDiet() {
     document.documentElement.setAttribute('data-diet', S.diet);
@@ -40,7 +40,25 @@
     document.getElementById('swRaw').classList.toggle('on', S.diet === 'raw');
   }
 
-  /* ===== Start ===== */
+  /* ===== Wybór: Weganin / Witarianin ===== */
+  function pickPhoto(diet) {
+    var ids = Object.keys(WIW.imgs || {}).filter(function (i) { return WIW.recipes.some(function (r) { return r.id === i && r.diet === diet; }); });
+    return ids.length ? 'img/' + ids[Math.floor(Date.now() / 864e5) % ids.length] + '.jpg' : null;
+  }
+  function choice(diet) {
+    var d = WIW.diets[diet], ph = pickPhoto(diet), n = WIW.recipes.filter(function (r) { return r.diet === diet; }).length;
+    return h('button', { class: 'choice ' + diet, onclick: function () { S.diet = diet; S.cat = 'Wszystkie'; S.q = ''; save(); applyDiet(); go('#/home'); } },
+      ph ? h('span', { class: 'cphoto', style: 'background-image:url(' + ph + ')' }) : null,
+      h('span', { class: 'cshade' }),
+      h('span', { class: 'ctext' }, h('span', { class: 'cico' }, d.ico), h('b', {}, d.name), h('small', {}, d.lead), h('em', {}, n + ' przepisów  →')));
+  }
+  function viewChoose() {
+    put(h('h1', { class: 'center' }, 'Co dziś jemy?'), h('p', { class: 'muted center' }, 'Wybierz swoją drogę:'),
+      h('div', { class: 'choices' }, choice('vegan'), choice('raw')),
+      h('p', { class: 'foot' }, 'Weganin i witarianin · Anita Uchnast-Klimczyk · Porady mają charakter ogólny i nie zastępują lekarza ani dietetyka.'));
+  }
+
+  /* ===== Start wybranej diety ===== */
   function viewHome() {
     var d = D(), list = recipes();
     var day = list[Math.floor(Date.now() / 864e5) % list.length];
@@ -66,7 +84,7 @@
   function recipeCard(r) {
     var fav = S.fav.indexOf(r.id) >= 0;
     return h('a', { class: 'rcard', href: '#/recipe/' + r.id },
-      h('span', { class: 'rico' }, r.ico),
+      (WIW.imgs && WIW.imgs[r.id]) ? h('img', { class: 'rimg', src: 'img/' + r.id + '.jpg', alt: r.title, loading: 'lazy' }) : h('span', { class: 'rico' }, r.ico),
       h('span', { class: 'rbody' }, h('b', {}, r.title), h('small', {}, r.cat + ' · ' + r.time + ' min · ' + r.serv + ' por.')),
       fav ? h('span', { class: 'rfav' }, '★') : null);
   }
@@ -105,6 +123,7 @@
     } }, fav ? '★ W ulubionych' : '☆ Dodaj do ulubionych');
     put(
       h('a', { class: 'back', href: '#/recipes' }, '← Wszystkie przepisy'),
+      photo(r),
       h('div', { class: 'rhead' }, h('span', { class: 'rbig' }, r.ico), h('div', {}, h('h1', {}, r.title), h('small', {}, r.cat + ' · ' + r.time + ' min · ' + r.serv + ' por.'))),
       h('h2', {}, 'Składniki'),
       h('ul', { class: 'ing' }, r.ing.map(function (i) { return h('li', {}, i); })),
@@ -115,6 +134,12 @@
       h('h2', {}, 'Przygotowanie'),
       h('ol', { class: 'steps' }, r.steps.map(function (s) { return h('li', {}, s); })),
       favBtn);
+  }
+
+  function photo(r) {
+    var c = WIW.imgs && WIW.imgs[r.id]; if (!c) return null;
+    return h('figure', { class: 'photo' }, h('img', { src: 'img/' + r.id + '.jpg', alt: r.title }),
+      h('figcaption', {}, 'Zdjęcie: ' + c.author + ', ' + c.license + ', ', h('a', { href: c.url, target: '_blank', rel: 'noopener' }, 'Wikimedia Commons')));
   }
 
   /* ===== Zakupy ===== */
@@ -190,12 +215,12 @@
   }
 
   /* ===== Router ===== */
-  var TAB = { '': 'home', recipes: 'recipes', recipe: 'recipes', shop: 'shop', check: 'check', know: 'know' };
+  var TAB = { '': 'home', home: 'home', recipes: 'recipes', recipe: 'recipes', shop: 'shop', check: 'check', know: 'know' };
   function route() {
     var p = location.hash.replace(/^#\/?/, '').split('/');
     var v = p[0];
     Array.prototype.forEach.call(document.querySelectorAll('#tabs a'), function (a) { a.classList.toggle('on', a.getAttribute('data-t') === TAB[v]); });
-    ({ '': viewHome, recipes: viewRecipes, recipe: function () { viewRecipe(p[1]); }, shop: viewShop, check: viewCheck, know: viewKnow }[v] || viewHome)();
+    ({ '': viewChoose, home: viewHome, recipes: viewRecipes, recipe: function () { viewRecipe(p[1]); }, shop: viewShop, check: viewCheck, know: viewKnow }[v] || viewChoose)();
   }
   document.getElementById('swVegan').onclick = function () { setDiet('vegan'); };
   document.getElementById('swRaw').onclick = function () { setDiet('raw'); };

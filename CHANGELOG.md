@@ -9,3 +9,8 @@
 ## v0.1.0 – pierwsza wersja aplikacji
 - Dwa człony: Weganin i Witarianin (przełącznik u góry).
 - 16 przepisów, lista zakupów, sprawdzanie składników, wiedza.
+
+## v0.2.0 – więcej przepisów i ekran wyboru
+- 36 przepisów (18 wegańskich + 18 witariańskich).
+- Ekran startowy z dwoma dużymi panelami: Weganin / Witarianin.
+- Przygotowane miejsce na zdjęcia (zdjęcia w następnym kroku).
