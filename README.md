@@ -1,4 +1,4 @@
-# Aplikacja weganina
+# Weganin i witarianin
 
 Nowy projekt Anity. Pomysł i zakres do ustalenia.
 

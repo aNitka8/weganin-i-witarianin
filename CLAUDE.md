@@ -1,4 +1,4 @@
-# Aplikacja weganina – instrukcje dla Claude
+# Weganin i witarianin – instrukcje dla Claude
 
 Właścicielka: Anita (nietechniczna, po polsku, prosto). Rób sama, nie każ jej uruchamiać poleceń.
 - Każdy krok zapisuj na GitHubie: sprawdź, commit (adres noreply, ustawiony lokalnie), tag przy etapach, `git push`. Dopisuj do `CHANGELOG.md`.
