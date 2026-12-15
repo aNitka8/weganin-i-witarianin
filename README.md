@@ -1,5 +1,13 @@
 # Weganin i witarianin
 
-Nowy projekt Anity. Pomysł i zakres do ustalenia.
+Aplikacja w dwóch częściach: **Weganin** 🌱 i **Witarianin** 🥕 (dieta surowa). Po polsku, na telefon i komputer.
 
-Status: pusty start (folder + repozytorium).
+## Co umie (v0.1)
+- 16 przepisów (8 wegańskich, 8 witariańskich) z wyszukiwarką, kategoriami i ulubionymi
+- Lista zakupów (dodawanie składników z przepisu jednym kliknięciem)
+- „Czy mogę to zjeść?” – wklejasz składniki, aplikacja wskazuje produkty odzwierzęce (a dla witarianina także gotowane/przetworzone)
+- Wiedza: zasady, zamienniki, na co uważać (B12 itd.)
+- Przełącznik Weganin / Witarianin u góry, zmienia kolory i treści
+
+## Jak otworzyć
+Otwórz plik `index.html` w przeglądarce. Dane (lista zakupów, ulubione) zapisują się w przeglądarce.

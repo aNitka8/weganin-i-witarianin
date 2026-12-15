@@ -5,3 +5,7 @@
 
 ## v0.0.1
 - Zmiana nazwy projektu na „Weganin i witarianin”.
+
+## v0.1.0 – pierwsza wersja aplikacji
+- Dwa człony: Weganin i Witarianin (przełącznik u góry).
+- 16 przepisów, lista zakupów, sprawdzanie składników, wiedza.

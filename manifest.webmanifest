@@ -1,0 +1,2 @@
+{ "name": "Weganin i witarianin", "short_name": "Weganin", "start_url": "./", "display": "standalone", "background_color": "#f1f6f1", "theme_color": "#1f5a3a", "lang": "pl",
+  "icons": [ { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" } ] }
