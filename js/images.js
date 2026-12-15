@@ -96,5 +96,71 @@ WIW.imgs = {
   "author": "Andy Li",
   "license": "CC0",
   "url": "https://commons.wikimedia.org/wiki/File:Cakes_for_sale_in_Trading_Post_Coffee_Roasters,_Worthing_2026-01-10.jpg"
+ },
+ "g1": {
+  "title": "Cheesy Scrambled Eggs (1) (38274015931).jpg",
+  "author": "John Freeman",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Cheesy_Scrambled_Eggs_(1)_(38274015931).jpg"
+ },
+ "g2": {
+  "title": "Bread Butter and Omelette - Breakfast - Bengali Wikipedia 10th Anniversary Celebration - YWCA Guest House - Dhaka 2015-05-30 1424.JPG",
+  "author": "Biswarup Ganguly",
+  "license": "CC BY 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Bread_Butter_and_Omelette_-_Breakfast_-_Bengali_Wikipedia_10th_Anniversary_Celebration_-_YWCA_Guest_House_-_Dhaka_2015-05-30_1424.JPG"
+ },
+ "g3": {
+  "title": "2020-02-20 17 43 17 A serving of macaroni and cheese included as part of a Stouffer's Fish Filet Meal after heating in the Franklin Farm section of Oak Hill, Fairfax County, Virginia.jpg",
+  "author": "Famartin",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:2020-02-20_17_43_17_A_serving_of_macaroni_and_cheese_included_as_part_of_a_Stouffer%27s_Fish_Filet_Meal_after_heating_in_the_Franklin_Farm_section_of_Oak_Hill,_Fairfax_County,_Virginia.jpg"
+ },
+ "g4": {
+  "title": "Naleśnik na patelni - 2024.11.05.jpg",
+  "author": "Aw58",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Nale%C5%9Bnik_na_patelni_-_2024.11.05.jpg"
+ },
+ "g6": {
+  "title": "Zupa ogórkowa - 2024.04.08.jpg",
+  "author": "Aw58",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Zupa_og%C3%B3rkowa_-_2024.04.08.jpg"
+ },
+ "g7": {
+  "title": "Greek Salad in Le Menu.jpg",
+  "author": "Peachyeung316",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Greek_Salad_in_Le_Menu.jpg"
+ },
+ "g9": {
+  "title": "Мини палачинки од тиквички со сос (1).jpg",
+  "author": "Viktorija N. Ivanov",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B8%D0%BD%D0%B8_%D0%BF%D0%B0%D0%BB%D0%B0%D1%87%D0%B8%D0%BD%D0%BA%D0%B8_%D0%BE%D0%B4_%D1%82%D0%B8%D0%BA%D0%B2%D0%B8%D1%87%D0%BA%D0%B8_%D1%81%D0%BE_%D1%81%D0%BE%D1%81_(1).jpg"
+ },
+ "g10": {
+  "title": "Sernik na zimno - 2024.05.21.jpg",
+  "author": "Aw58",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Sernik_na_zimno_-_2024.05.21.jpg"
+ },
+ "f1": {
+  "title": "Cocktail de fruit de saison.JPG",
+  "author": "Jacquitoz",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Cocktail_de_fruit_de_saison.JPG"
+ },
+ "f2": {
+  "title": "Fresh-mango-smoothie 01.jpg",
+  "author": "Vivekpat30",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Fresh-mango-smoothie_01.jpg"
+ },
+ "f8": {
+  "title": "Glass cup with sorbet (5186725623).jpg",
+  "author": "star5112",
+  "license": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Glass_cup_with_sorbet_(5186725623).jpg"
  }
 };

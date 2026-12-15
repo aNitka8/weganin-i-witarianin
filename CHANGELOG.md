@@ -23,3 +23,6 @@
 - Dwie nowe diety z własnymi kolorami: Wegetarianin (10 przepisów) i Frutarianin (10 przepisów).
 - Ekran wyboru ma 4 panele, przełącznik u góry ma 4 ikony.
 - Sprawdzanie składników dla każdej z 4 diet. Nowa wiedza dla obu diet.
+
+## v0.3.1 – zdjęcia do nowych dań
+- Zdjęcia do 7 dań wegetariańskich i 3 frutariańskich (razem 27 dań ze zdjęciem).
