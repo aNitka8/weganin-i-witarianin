@@ -66,8 +66,8 @@
   }
   function disclaimer() {
     return h('div', { class: 'disc' },
-      h('p', {}, h('b', {}, '⚠️ Ważne: '), 'Porady w tej aplikacji mają charakter ogólny i nie zastępują lekarza ani dietetyka. Wartości kalorii, białka i witamin są orientacyjne. Sprawdzaj je samodzielnie i w razie wątpliwości skonsultuj się ze specjalistą.'),
-      h('p', { class: 'open' }, '🌍 Stworzone dla osób z otwartym umysłem.'));
+      h('p', {}, h('b', {}, '💡 Dobrze wiedzieć: '), 'wartości kalorii, białka i witamin w aplikacji są orientacyjne, więc warto je samodzielnie sprawdzać. W sprawach zdrowotnych pomocny będzie lekarz lub dietetyk.'),
+      h('p', { class: 'open' }, '🌍 Stworzone dla osób z otwartym umysłem'));
   }
   function viewChoose() {
     put(h('h1', { class: 'center' }, 'Co dziś jemy?'), h('p', { class: 'muted center' }, 'Wybierz swoją drogę:'),

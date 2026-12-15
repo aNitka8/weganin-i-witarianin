@@ -179,3 +179,8 @@ html[data-mode="dark"] .disc { background: #4a3d10; border-color: #c99700; color
 .vit { background: var(--surface2); border-radius: 12px; padding: .5rem .8rem; font-size: .9rem; margin: .4rem 0; }
 .vit small { color: var(--muted); }
 .src { padding-left: 1.2rem; font-size: .9rem; } .src a { color: var(--primary); }
+
+/* v0.6.1: łagodniejsza ramka informacyjna */
+.disc { background: var(--surface2); border: 1px solid var(--line); color: var(--text); border-radius: 14px; padding: .7rem 1rem; font-size: .88rem; }
+html[data-mode="dark"] .disc { background: var(--surface2); border-color: var(--line); color: var(--text); }
+.disc .open { color: var(--primary); }

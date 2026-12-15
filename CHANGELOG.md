@@ -50,3 +50,6 @@
 - Wyraźna ramka z ostrzeżeniem i napisem „Stworzone dla osób z otwartym umysłem”.
 - Kompaktowy ekran wyboru diet (wszystkie 4 widoczne na telefonie).
 - 28 nowych przepisów, w tym kategorie Napoje oraz Sosy i dipy. Razem 124 (32 / 32 / 30 / 30).
+
+## v0.6.1
+- Łagodniejsza, przyjazna ramka „Dobrze wiedzieć” zamiast ostrego ostrzeżenia; łagodniejsze sformułowania w zakładce Wiedza.
