@@ -53,7 +53,7 @@
     return h('button', { class: 'choice ' + diet, onclick: function () { S.diet = diet; S.cat = 'Wszystkie'; S.q = ''; save(); applyDiet(); go('#/home'); } },
       ph ? h('span', { class: 'cphoto', style: 'background-image:url(' + ph + ')' }) : null,
       h('span', { class: 'cshade' }),
-      h('span', { class: 'ctext' }, h('span', { class: 'cico' }, d.ico), h('b', {}, d.name), h('small', {}, d.lead), h('em', {}, n + ' przepisów  →')));
+      h('span', { class: 'ctext' }, h('span', { class: 'cico' }, d.ico), h('b', {}, d.name), h('small', {}, d.lead), h('em', {}, n + ' ' + plRecipes(n) + '  →')));
   }
   var deferred = null;
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; var b = document.getElementById('instBtn'); if (b) b.style.display = ''; });
@@ -64,6 +64,12 @@
       h('p', {}, ios ? 'W Safari kliknij przycisk „Udostępnij” (kwadrat ze strzałką), potem „Do ekranu początkowego”.' : 'Kliknij przycisk poniżej. Gdyby nic się nie stało: w menu przeglądarki (⋮) wybierz „Dodaj do ekranu głównego”.'),
       h('button', { class: 'btn', id: 'instBtn', style: deferred || ios ? null : '', onclick: function () { if (deferred) { deferred.prompt(); } else toast('Użyj menu przeglądarki ⋮ → Dodaj do ekranu głównego'); } }, 'Dodaj na ekran główny'));
   }
+  function plRecipes(n) {
+    if (n === 1) return 'przepis';
+    const d = n % 10, t = n % 100;
+    return d >= 2 && d <= 4 && (t < 12 || t > 14) ? 'przepisy' : 'przepisów';
+  }
+
   function disclaimer() {
     return h('div', { class: 'discwrap' },
       h('div', { class: 'disc' }, h('p', {}, h('b', {}, '💡 Dobrze wiedzieć: '), 'wartości kalorii, białka i witamin w aplikacji są orientacyjne, więc warto je samodzielnie sprawdzać. W sprawach zdrowotnych pomocny będzie lekarz lub dietetyk.')),

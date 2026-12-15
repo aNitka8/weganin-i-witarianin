@@ -65,3 +65,6 @@
 
 ## v0.6.5
 - Nowe hasło na dole: „OTWÓRZ SIĘ NA NOWE SMAKI!” (pomysł Anity).
+
+## v0.6.6
+- Poprawna odmiana na kafelkach: „32 przepisy”, „30 przepisów”.
