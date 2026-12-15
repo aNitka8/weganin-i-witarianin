@@ -40,3 +40,6 @@
 
 ## v0.5.1 – nowa nazwa
 - Apka nazywa się teraz „Kuchnia Home Projekt” (podpis: wege · wita · frutarianin). Adres linku bez zmian.
+
+## v0.5.2 – logo w barwach firmy
+- „Kuchnia” zielone, „Home” żółte (jak w apce do angielskiego), „PROJEKT” białe.

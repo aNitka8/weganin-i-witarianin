@@ -152,3 +152,12 @@ html[data-mode="dark"] .stepper button, html[data-mode="dark"] .btn { color: #ff
 .logo .k3 { grid-column: 1 / -1; font-size: .72rem; letter-spacing: .08em; color: #bff0cf; opacity: .95; margin-top: -.1rem; }
 @media (max-width: 480px) { .logo .k1 { font-size: 1.8rem; } .logo .k2 { font-size: .9rem; letter-spacing: .1em; } .logo .k3 { font-size: .66rem; } }
 @media (max-width: 380px) { .logo .k1 { font-size: 1.55rem; } .logo .k2 { font-size: .78rem; letter-spacing: .06em; } .logo { column-gap: .3rem; } .switch { margin-left: auto; } }
+
+/* v0.5.2: Kuchnia – zielona, Home – firmowa żółta (jak w apce do angielskiego), PROJEKT – biała */
+.logo { grid-template-columns: auto auto auto; }
+.logo .k1 { color: #7dec9f; }
+.logo .k1b { font-family: "Caveat", "Segoe Script", "Brush Script MT", cursive; font-size: 2.1rem; line-height: 1; color: var(--accent, #f2b705); grid-row: 1; }
+.logo .k2 { font-size: .95rem; letter-spacing: .16em; }
+@media (max-width: 480px) { .logo .k1, .logo .k1b { font-size: 1.7rem; } .logo .k2 { font-size: .8rem; letter-spacing: .12em; } }
+@media (max-width: 380px) { .logo .k1, .logo .k1b { font-size: 1.45rem; } .logo .k2 { font-size: .7rem; letter-spacing: .08em; } .logo { column-gap: .25rem; } }
+@media (max-width: 380px) { .top { padding: .5rem .55rem; gap: .25rem; } .logo .k1, .logo .k1b { font-size: 1.35rem; } .logo .k2 { letter-spacing: .05em; } }
