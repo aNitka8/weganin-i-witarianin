@@ -11,3 +11,5 @@ Aplikacja w dwóch częściach: **Weganin** 🌱 i **Witarianin** 🥕 (dieta su
 
 ## Jak otworzyć
 Otwórz plik `index.html` w przeglądarce. Dane (lista zakupów, ulubione) zapisują się w przeglądarce.
+
+**Link publiczny:** https://anitka8.github.io/weganin-i-witarianin/
