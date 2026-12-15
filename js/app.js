@@ -1,4 +1,4 @@
-/* Weganin i witarianin – logika aplikacji */
+/* Kuchnia Home Projekt – logika aplikacji */
 (function () {
   'use strict';
   var KEY = 'wiw-v1';
@@ -68,7 +68,7 @@
     put(h('h1', { class: 'center' }, 'Co dziś jemy?'), h('p', { class: 'muted center' }, 'Wybierz swoją drogę:'),
       h('div', { class: 'choices' }, choice('vegan'), choice('raw'), choice('veg'), choice('fruit')),
       installCard(),
-      h('p', { class: 'foot' }, 'Weganin i witarianin · Anita Uchnast-Klimczyk · Porady mają charakter ogólny i nie zastępują lekarza ani dietetyka.'));
+      h('p', { class: 'foot' }, 'Kuchnia Home Projekt · Anita Uchnast-Klimczyk · Porady mają charakter ogólny i nie zastępują lekarza ani dietetyka.'));
   }
 
   /* ===== Start wybranej diety ===== */
@@ -85,7 +85,7 @@
         quick('🔍', 'Czy mogę to zjeść?', 'Sprawdź składniki', '#/check'),
         quick('💡', 'Wiedza', 'Zasady i porady', '#/know')),
       h('button', { class: 'btn ghost block', onclick: function () { go('#/'); } }, '↩ Zmień dietę'),
-      h('p', { class: 'foot' }, 'Weganin i witarianin · Anita Uchnast-Klimczyk · Porady mają charakter ogólny i nie zastępują lekarza ani dietetyka.'));
+      h('p', { class: 'foot' }, 'Kuchnia Home Projekt · Anita Uchnast-Klimczyk · Porady mają charakter ogólny i nie zastępują lekarza ani dietetyka.'));
   }
   function quick(ico, t, sub, href) {
     return h('a', { class: 'qtile', href: href }, h('span', { class: 'qi' }, ico), h('b', {}, t), h('small', {}, sub));
@@ -165,7 +165,7 @@
     }).map(function (a) { return a[0]; });
   }
   function shareText(r, n) {
-    return r.title + ' (' + n + ' por.)\n\nSkładniki:\n- ' + r.ing.map(function (i) { return scaleIng(i, n / r.serv); }).join('\n- ') + '\n\nPrzygotowanie:\n' + r.steps.map(function (x, i) { return (i + 1) + '. ' + x; }).join('\n') + '\n\nZ aplikacji Weganin i witarianin';
+    return r.title + ' (' + n + ' por.)\n\nSkładniki:\n- ' + r.ing.map(function (i) { return scaleIng(i, n / r.serv); }).join('\n- ') + '\n\nPrzygotowanie:\n' + r.steps.map(function (x, i) { return (i + 1) + '. ' + x; }).join('\n') + '\n\nZ aplikacji Kuchnia Home Projekt';
   }
   var portions = {};
   function viewRecipe(id) {

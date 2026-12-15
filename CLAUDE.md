@@ -1,4 +1,4 @@
-# Weganin i witarianin – instrukcje dla Claude
+# Kuchnia Home Projekt – instrukcje dla Claude (dawniej: Weganin i witarianin)
 
 Właścicielka: Anita (nietechniczna, po polsku, prosto). Rób sama, nie każ jej uruchamiać poleceń.
 - Każdy krok zapisuj na GitHubie: sprawdź, commit (adres noreply, ustawiony lokalnie), tag przy etapach, `git push`. Dopisuj do `CHANGELOG.md`.

@@ -143,3 +143,12 @@ html[data-mode="dark"] .alerg { background: #4a3d10; color: #ffe9a8; }
 html[data-mode="dark"] .stepper button, html[data-mode="dark"] .btn { color: #fff; }
 @media (max-width: 480px) { .modebtn { width: 32px; height: 32px; } .logo .l1, .logo .l3 { font-size: 1rem; } .logo .l2 { display: none; } }
 @media print { .top, .tabs, .btn, .row, .addrow, .back, .modebtn, .toast, .stepper button { display: none !important; } body { background: #fff; } .photo img { max-height: 200px; } }
+
+/* v0.5.1: logo „Kuchnia HOME PROJEKT” */
+.logo { display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto; column-gap: .45rem; align-items: baseline; }
+.logo .l1, .logo .l2, .logo .l3 { display: none; }
+.logo .k1 { font-family: "Caveat", "Segoe Script", "Brush Script MT", cursive; font-size: 2.1rem; line-height: 1; color: #ffd54a; grid-row: 1; }
+.logo .k2 { font-weight: 800; letter-spacing: .14em; font-size: 1.05rem; color: #fff; grid-row: 1; }
+.logo .k3 { grid-column: 1 / -1; font-size: .72rem; letter-spacing: .08em; color: #bff0cf; opacity: .95; margin-top: -.1rem; }
+@media (max-width: 480px) { .logo .k1 { font-size: 1.8rem; } .logo .k2 { font-size: .9rem; letter-spacing: .1em; } .logo .k3 { font-size: .66rem; } }
+@media (max-width: 380px) { .logo .k1 { font-size: 1.55rem; } .logo .k2 { font-size: .78rem; letter-spacing: .06em; } .logo { column-gap: .3rem; } .switch { margin-left: auto; } }

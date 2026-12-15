@@ -37,3 +37,6 @@
 - „Co mam w lodówce?” – wyszukiwanie dań po składnikach.
 - „Mój przepis” – dopisywanie własnych przepisów.
 - Udostępnianie i drukowanie przepisu, tryb ciemny, karta instalacji na telefonie, ikony PNG.
+
+## v0.5.1 – nowa nazwa
+- Apka nazywa się teraz „Kuchnia Home Projekt” (podpis: wege · wita · frutarianin). Adres linku bez zmian.

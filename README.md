@@ -1,4 +1,4 @@
-# Weganin i witarianin
+# Kuchnia Home Projekt
 
 Aplikacja w czterech częściach: **Weganin** 🌱, **Witarianin** 🥕 (surowa), **Wegetarianin** 🧀 i **Frutarianin** 🍎. Po polsku, na telefon i komputer.
 
