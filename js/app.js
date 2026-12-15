@@ -215,7 +215,7 @@
         h('div', { class: 'stepper' }, h('button', { 'aria-label': 'Mniej porcji', onclick: function () { portions[id] = Math.max(1, n - 1); viewRecipe(id); } }, '−'), h('span', {}, n + (n === 1 ? ' porcja' : (n < 5 ? ' porcje' : ' porcji'))), h('button', { 'aria-label': 'Więcej porcji', onclick: function () { portions[id] = Math.min(24, n + 1); viewRecipe(id); } }, '+')),
         pp ? h('span', { class: 'nutri' }, '≈ ' + Math.round(pp[0]) + ' kcal / porcja') : null),
       pp ? h('div', { class: 'macro' }, [1, 2, 4, 3].map(function (i) { return h('div', {}, h('b', {}, fnum(pp[i]) + ' g'), h('small', {}, WIW.nutrients[i][0])); })) : null,
-      pp ? h('details', { class: 'vit' }, h('summary', {}, '🔬 Witaminy i minerały (na porcję)'), h('ul', {}, [5, 6, 7, 8, 9, 10, 11, 12].map(function (i) { var x = WIW.nutrients[i]; return h('li', {}, x[0] + ': ' + fnum(pp[i]) + ' ' + x[1] + ' (' + Math.round(pp[i] / x[2] * 100) + '% dnia)'); }))) : null,
+      pp ? h('details', { class: 'vit' }, h('summary', {}, '🔬 Witaminy i minerały (na porcję)'), WIW.groups.map(function (gr) { return [h('h4', {}, gr[0]), h('ul', {}, gr[1].map(function (i) { var x = WIW.nutrients[i]; return h('li', {}, x[0] + ': ' + fnum(pp[i]) + ' ' + x[1] + (x[2] ? ' (' + Math.round(pp[i] / x[2] * 100) + '% dnia)' : '')); }))]; }), h('small', {}, WIW.microNote)) : null,
       pp ? h('button', { class: 'btn block', onclick: function () { addLog(r.title + ' (1 porcja)', pp); toast('Dodano do licznika na dziś'); } }, '🍽️ Zjadłam 1 porcję – dodaj do licznika') : null,
       al.length ? h('p', { class: 'alerg' }, '⚠️ Może zawierać: ' + al.join(', ')) : null,
       vitsOf(r).length ? h('p', { class: 'vit' }, h('b', {}, '🔬 Bogate źródło (orientacyjnie): '), vitsOf(r).join(', '), h('small', {}, ' · wartości szacunkowe, sprawdzaj samodzielnie')) : null,
@@ -386,7 +386,7 @@
   /* ===== Licznik dnia ===== */
   function dayKey(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   var shown = null;
-  function fnum(x) { return String(x >= 10 ? Math.round(x) : Math.round(x * 10) / 10).replace('.', ','); }
+  function fnum(x) { return String(x >= 10 ? Math.round(x) : x >= 1 ? Math.round(x * 10) / 10 : Math.round(x * 100) / 100).replace('.', ','); }
   function addLog(name, v, key) { key = key || dayKey(new Date()); (S.log[key] = S.log[key] || []).push({ name: name, v: v.map(function (x) { return Math.round(x * 100) / 100; }) }); save(); }
   function num(el) { return parseFloat(String(el.value).replace(',', '.')) || 0; }
   function goal(i) { return S.goals[i] || WIW.nutrients[i][2]; }
@@ -396,8 +396,9 @@
     var sum = WIW.nutrients.map(function (_, i) { return list.reduce(function (a, e) { return a + (e.v[i] || 0); }, 0); });
     function move(d) { shown = new Date(shown.getFullYear(), shown.getMonth(), shown.getDate() + d); viewCounter(); }
     function bar(i) {
-      var x = WIW.nutrients[i], g = goal(i), pct = Math.round(sum[i] / g * 100);
-      return h('div', { class: 'bar' + (pct > 100 && (i === 0 || i === 3 || i === 4) ? ' over' : '') },
+      var x = WIW.nutrients[i], g = goal(i), pct = g ? Math.round(sum[i] / g * 100) : 0;
+      if (!g) return h('div', { class: 'bar' }, h('div', { class: 'blabel' }, h('b', {}, x[0]), h('span', {}, fnum(sum[i]) + ' ' + x[1])));
+      return h('div', { class: 'bar' + (pct > 100 && (i === 0 || i === 3 || i === 4 || i === 22) ? ' over' : '') },
         h('div', { class: 'blabel' }, h('b', {}, x[0]), h('span', {}, fnum(sum[i]) + ' / ' + fnum(g) + ' ' + x[1] + ' · ' + pct + '%')),
         h('div', { class: 'track' }, h('i', { style: 'width:' + Math.min(100, pct) + '%' })));
     }
@@ -415,7 +416,8 @@
         h('b', {}, today ? 'Dzisiaj' : shown.toLocaleDateString('pl-PL', { weekday: 'long', day: 'numeric', month: 'long' })),
         h('button', { class: 'btn ghost', 'aria-label': 'Następny dzień', onclick: function () { move(1); } }, '›')),
       h('section', { class: 'kcard' }, [0, 1, 2, 4, 3].map(bar)),
-      h('section', { class: 'kcard' }, h('h2', {}, 'Witaminy i minerały'), [5, 6, 7, 8, 9, 10, 11, 12].map(bar)),
+      WIW.groups.map(function (gr) { return h('section', { class: 'kcard' }, h('h2', {}, gr[0]), gr[1].map(bar)); }),
+      h('p', { class: 'muted small' }, WIW.microNote),
       h('h2', {}, 'Zjedzone'),
       list.length ? h('ul', { class: 'shop' }, list.map(function (e, i) { return h('li', {}, h('label', {}, h('span', {}, e.name + ' · ' + Math.round(e.v[0]) + ' kcal')), h('button', { class: 'x', 'aria-label': 'Usuń', onclick: function () { list.splice(i, 1); save(); viewCounter(); } }, '✕')); })) : h('p', { class: 'muted' }, 'Jeszcze nic. Dodaj poniżej, co zjadłaś.'),
       h('section', { class: 'kcard' }, h('h2', {}, '➕ Danie z przepisów'), rsel, rn,

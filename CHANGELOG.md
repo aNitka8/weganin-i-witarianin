@@ -107,3 +107,6 @@
 - Licznik dnia: kalorie, białko, tłuszcz, węglowodany, cukry, błonnik, witaminy i minerały; własne cele.
 - Wartości wszystkich 124 przepisów liczone z gramatury składników (`js/foods.js`).
 - Plan tygodnia przeniesiony na stronę działu (kafelek „Plan”).
+
+## v0.10.0
+- Licznik: wszystkie witaminy (A, B1–B7, B9, B12, C, D, E, K), sód, potas, krzem, omega-3 i omega-6 (`js/micro.js`, ten sam plik w obu apkach).
