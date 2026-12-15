@@ -68,3 +68,7 @@
 
 ## v0.6.6
 - Poprawna odmiana na kafelkach: „32 przepisy”, „30 przepisów”.
+
+## v0.7.0
+- Przy każdym przepisie: białko, węglowodany, w tym cukry i tłuszcz na porcję (wartości szacunkowe).
+- Poprawione kalorie w 3 przepisach (mus czekoladowy, tabbouleh, panna cotta).

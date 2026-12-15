@@ -175,6 +175,13 @@
       return a[1].some(function (w) { return txt.indexOf(w) >= 0; });
     }).map(function (a) { return a[0]; });
   }
+  function macroBox(nu, m) {
+    var items = [['Białko', nu[1]], ['Węglowodany', m[0]], ['w tym cukry', m[2]], ['Tłuszcz', m[1]]];
+    return h('div', { class: 'macro' }, items.map(function (x) {
+      return h('div', {}, h('b', {}, x[1] + ' g'), h('small', {}, x[0]));
+    }));
+  }
+
   function vitsOf(r) {
     var txt = ' ' + r.ing.join(' , ').toLowerCase() + ' ';
     var vegan = r.diet !== 'veg';
@@ -209,7 +216,8 @@
       h('div', { class: 'rhead' }, h('span', { class: 'rbig' }, r.ico), h('div', {}, h('h1', {}, r.title), h('small', {}, r.cat + ' · ' + r.time + ' min' + (r.own ? ' · mój przepis' : '')))),
       h('div', { class: 'meta' },
         h('div', { class: 'stepper' }, h('button', { 'aria-label': 'Mniej porcji', onclick: function () { portions[id] = Math.max(1, n - 1); viewRecipe(id); } }, '−'), h('span', {}, n + (n === 1 ? ' porcja' : (n < 5 ? ' porcje' : ' porcji'))), h('button', { 'aria-label': 'Więcej porcji', onclick: function () { portions[id] = Math.min(24, n + 1); viewRecipe(id); } }, '+')),
-        nu ? h('span', { class: 'nutri' }, '≈ ' + nu[0] + ' kcal · ' + nu[1] + ' g białka / porcja') : null),
+        nu ? h('span', { class: 'nutri' }, '≈ ' + nu[0] + ' kcal / porcja') : null),
+      nu && WIW.macro[r.id] ? macroBox(nu, WIW.macro[r.id]) : null,
       al.length ? h('p', { class: 'alerg' }, '⚠️ Może zawierać: ' + al.join(', ')) : null,
       vitsOf(r).length ? h('p', { class: 'vit' }, h('b', {}, '🔬 Bogate źródło (orientacyjnie): '), vitsOf(r).join(', '), h('small', {}, ' · wartości szacunkowe, sprawdzaj samodzielnie')) : null,
       h('h2', {}, 'Składniki'),
