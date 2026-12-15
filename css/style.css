@@ -221,3 +221,10 @@ html[data-mode="dark"] .disc { background: var(--surface2); border-color: var(--
 .choice, .choice .ctext { min-height: 150px; }
 .choice .cico { align-self: flex-start; margin-bottom: auto; width: 2.9rem; height: 2.9rem; display: flex; align-items: center; justify-content: center; background: #fff; border-radius: 50%; font-size: 1.8rem; text-shadow: none; box-shadow: 0 3px 10px rgba(0,0,0,.45); }
 .choice .cshade { background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.8) 100%) !important; }
+
+/* v0.8.0: firmowy turkus HOME PROJEKT w nagłówku i tło w kratkę jak na stronie firmowej */
+html[data-diet][data-mode] { --top: #1c6f7a; }
+html[data-mode="light"] { --bg: #eef0ed; }
+body { background-image: linear-gradient(rgba(28,111,122,.09) 1px, transparent 1px), linear-gradient(90deg, rgba(28,111,122,.09) 1px, transparent 1px); background-size: 34px 34px; background-position: center top; }
+html[data-mode="dark"] body { background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px); }
+@media print { body { background-image: none; } }

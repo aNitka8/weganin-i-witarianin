@@ -89,3 +89,7 @@
 
 ## v0.7.5
 - Nowe zdjęcie na kafelku wegetarianina (tarta z sałatką).
+
+## v0.8.0
+- Nagłówek w firmowym turkusie HOME PROJEKT (#1c6f7a) we wszystkich działach.
+- Tło w kratkę jak na stronie firmowej.
