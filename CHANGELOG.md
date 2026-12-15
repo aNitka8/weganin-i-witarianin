@@ -75,3 +75,6 @@
 
 ## v0.7.1
 - Podpis pod hasłem: „stworzone przez – aNitka”.
+
+## v0.7.2
+- Podpis: „stworzone przez: aNitka ;)”.

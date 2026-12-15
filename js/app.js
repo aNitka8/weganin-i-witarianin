@@ -74,7 +74,7 @@
     return h('div', { class: 'discwrap' },
       h('div', { class: 'disc' }, h('p', {}, h('b', {}, '💡 Dobrze wiedzieć: '), 'wartości kalorii, białka i witamin w aplikacji są orientacyjne, więc warto je samodzielnie sprawdzać. W sprawach zdrowotnych pomocny będzie lekarz lub dietetyk.')),
       h('p', { class: 'tagline' }, '🌍 OTWÓRZ SIĘ NA NOWE SMAKI!'),
-      h('p', { class: 'sign' }, 'stworzone przez – aNitka'));
+      h('p', { class: 'sign' }, 'stworzone przez: aNitka ;)'));
   }
   function viewChoose() {
     put(h('h1', { class: 'center' }, 'Co dziś jemy?'), h('p', { class: 'muted center' }, 'Wybierz swoją drogę:'),
