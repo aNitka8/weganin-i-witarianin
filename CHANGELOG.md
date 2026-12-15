@@ -99,3 +99,6 @@
 
 ## v0.8.2
 - Żart o szamanie tylko na pierwszej stronie; w pozostałych miejscach znów „lekarz lub dietetyk”.
+
+## v0.8.3
+- „Szaman, Wiedźma lub Astrolog” z wielkich liter, pierwsze litery pogrubione.

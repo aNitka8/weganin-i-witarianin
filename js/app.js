@@ -72,7 +72,7 @@
 
   function disclaimer(front) {
     return h('div', { class: 'discwrap' },
-      h('div', { class: 'disc' }, h('p', {}, h('b', {}, '💡 Dobrze wiedzieć: '), 'wartości kalorii, białka i witamin w aplikacji są orientacyjne, więc warto je samodzielnie sprawdzać. W sprawach zdrowotnych pomocny będzie ' + (front ? 'szaman, wiedźma lub astrolog.' : 'lekarz lub dietetyk.'))),
+      h('div', { class: 'disc' }, h('p', {}, h('b', {}, '💡 Dobrze wiedzieć: '), 'wartości kalorii, białka i witamin w aplikacji są orientacyjne, więc warto je samodzielnie sprawdzać. W sprawach zdrowotnych pomocny będzie ', front ? [h('b', {}, 'S'), 'zaman, ', h('b', {}, 'W'), 'iedźma lub ', h('b', {}, 'A'), 'strolog.'] : 'lekarz lub dietetyk.')),
       h('p', { class: 'tagline' }, '🌍 OTWÓRZ SIĘ NA NOWE SMAKI!'),
       h('p', { class: 'sign' }, 'stworzone przez: aNitka ;)'));
   }
