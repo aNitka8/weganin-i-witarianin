@@ -184,3 +184,9 @@ html[data-mode="dark"] .disc { background: #4a3d10; border-color: #c99700; color
 .disc { background: var(--surface2); border: 1px solid var(--line); color: var(--text); border-radius: 14px; padding: .7rem 1rem; font-size: .88rem; }
 html[data-mode="dark"] .disc { background: var(--surface2); border-color: var(--line); color: var(--text); }
 .disc .open { color: var(--primary); }
+
+/* v0.6.2: wyróżnione hasło w czcionce jak „Home” */
+.discwrap { margin: 1.4rem 0 .5rem; }
+.tagline { font-family: "Caveat", "Segoe Script", "Brush Script MT", cursive; font-size: 2rem; line-height: 1.2; text-align: center; color: var(--primary); margin: .4rem 0 .8rem; font-weight: 700; }
+.discwrap .disc { margin: 0; }
+@media (max-width: 380px) { .tagline { font-size: 1.7rem; } }

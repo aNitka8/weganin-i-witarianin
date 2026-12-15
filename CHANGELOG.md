@@ -53,3 +53,6 @@
 
 ## v0.6.1
 - Łagodniejsza, przyjazna ramka „Dobrze wiedzieć” zamiast ostrego ostrzeżenia; łagodniejsze sformułowania w zakładce Wiedza.
+
+## v0.6.2
+- Hasło „Stworzone dla osób z otwartym umysłem” wyróżnione: duże, w czcionce jak „Home”, w kolorze diety.
