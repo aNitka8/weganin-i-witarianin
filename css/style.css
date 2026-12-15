@@ -207,3 +207,6 @@ html[data-mode="dark"] .disc { background: var(--surface2); border-color: var(--
 .macro div { border: 1px solid rgba(128,128,128,.3); border-radius: 12px; padding: 8px 2px; text-align: center; min-width: 0; }
 .macro b { display: block; font-size: 1.1rem; }
 .macro small { display: block; font-size: .7rem; color: var(--muted); }
+
+/* v0.7.1: podpis autorki */
+.sign { font-family: "CaveatLocal", "Caveat", "Segoe Script", cursive; font-size: 1.5rem; font-weight: 700; text-align: center; color: var(--muted); margin: 2px 0 14px; }

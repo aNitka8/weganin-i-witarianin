@@ -72,3 +72,6 @@
 ## v0.7.0
 - Przy każdym przepisie: białko, węglowodany, w tym cukry i tłuszcz na porcję (wartości szacunkowe).
 - Poprawione kalorie w 3 przepisach (mus czekoladowy, tabbouleh, panna cotta).
+
+## v0.7.1
+- Podpis pod hasłem: „stworzone przez – aNitka”.
