@@ -82,3 +82,7 @@
 ## v0.7.3
 - Zdjęcia posiłków na wszystkich 4 kafelkach na pierwszej stronie, wyraźniej widoczne.
 - Trochę mniejsze hasło „OTWÓRZ SIĘ NA NOWE SMAKI!”.
+
+## v0.7.4
+- Ikonki na kafelkach w białych kółkach, żeby były dobrze widoczne.
+- Nowe, apetyczniejsze zdjęcia dla weganina, wegetarianina i frutarianina.

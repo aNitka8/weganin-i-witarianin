@@ -1,6 +1,24 @@
 /* Zdjęcia poglądowe z Wikimedia Commons (wolne licencje). Pełna lista: img/credits.json */
 window.WIW = window.WIW || {};
 WIW.imgs = {
+ "tile-vegan": {
+  "title": "20240815 Falafel Plate Restaurant The Hummusapiens Berlin anagoria.jpg",
+  "author": "Anagoria",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:20240815_Falafel_Plate_Restaurant_The_Hummusapiens_Berlin_anagoria.jpg"
+ },
+ "tile-veg": {
+  "title": "Eataly Las Vegas - Feb 2019 - Sarah Stierch 12.jpg",
+  "author": "Missvain",
+  "license": "CC BY 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Eataly_Las_Vegas_-_Feb_2019_-_Sarah_Stierch_12.jpg"
+ },
+ "tile-fruit": {
+  "title": "2019.06.06 Capital Pride Rooftop Rally, Washington, DC USA 2138 (48018755553).jpg",
+  "author": "Ted Eytan",
+  "license": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:2019.06.06_Capital_Pride_Rooftop_Rally,_Washington,_DC_USA_2138_(48018755553).jpg"
+ },
  "v1": {
   "title": "Chickpeas - The Coconut Island 2025-10-05.jpg",
   "author": "Andy Li",

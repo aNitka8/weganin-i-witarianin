@@ -45,7 +45,7 @@
 
   /* ===== Wybór: Weganin / Witarianin ===== */
   function pickPhoto(diet) {
-    var id = { vegan: 'v6', raw: 'r2', veg: 'g7', fruit: 'f1' }[diet];
+    var id = { vegan: 'tile-vegan', raw: 'r2', veg: 'tile-veg', fruit: 'tile-fruit' }[diet];
     return (id && WIW.imgs && WIW.imgs[id]) ? 'img/' + id + '.jpg' : null;
   }
   function choice(diet) {
@@ -321,6 +321,7 @@
         return h('section', { class: 'kcard' }, h('h2', {}, b.ico + ' ' + b.t), h('ul', {}, b.items.map(function (i) { return h('li', {}, i); })));
       }),
       h('h2', {}, '📚 Źródła'), h('ul', { class: 'src' }, WIW.sources.map(function (x) { return h('li', {}, h('a', { href: x[1], target: '_blank', rel: 'noopener' }, x[0])); })),
+      h('p', { class: 'muted small' }, 'Zdjęcia na kafelkach: ', ['tile-vegan', 'tile-veg', 'tile-fruit'].map(function (k, i) { var c = WIW.imgs[k]; return h('a', { href: c.url, target: '_blank', rel: 'noopener' }, (i ? ', ' : '') + c.author + ' (' + c.license + ')'); }), ' · Wikimedia Commons, przycięte.'),
       disclaimer());
   }
 
