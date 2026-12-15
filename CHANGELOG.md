@@ -30,3 +30,10 @@
 ## v0.4.0 – 96 przepisów
 - Po 10 nowych przepisów w każdej diecie: weganin i witarianin 28, wegetarianin i frutarianin 20 (razem 96).
 - Przycisk „Wylosuj przepis”.
+
+## v0.5.0 – duża rozbudowa
+- Przy każdym przepisie: kalorie i białko (szacunkowo), ostrzeżenie o alergenach, przeliczanie porcji (− / +).
+- Plan tygodnia z jednym przyciskiem „dodaj składniki do zakupów”.
+- „Co mam w lodówce?” – wyszukiwanie dań po składnikach.
+- „Mój przepis” – dopisywanie własnych przepisów.
+- Udostępnianie i drukowanie przepisu, tryb ciemny, karta instalacji na telefonie, ikony PNG.

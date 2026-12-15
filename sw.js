@@ -1,5 +1,5 @@
-const CACHE = 'wiw-0.4.0';
-const FILES = ['./', 'index.html', 'css/style.css', 'js/data.js', 'js/recipes2.js', 'js/recipes3.js', 'js/recipes4.js', 'js/images.js', 'js/app.js', 'manifest.webmanifest', 'icons/icon.svg'];
+const CACHE = 'wiw-0.5.0';
+const FILES = ['./', 'index.html', 'css/style.css', 'js/data.js', 'js/recipes2.js', 'js/recipes3.js', 'js/recipes4.js', 'js/images.js', 'js/nutrition.js', 'js/app.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
