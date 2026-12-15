@@ -62,3 +62,6 @@
 
 ## v0.6.4
 - Hasło na dole wielkimi literami w odręcznej czcionce (Caveat, wgrana do apki, licencja OFL), logo bez zmian.
+
+## v0.6.5
+- Nowe hasło na dole: „OTWÓRZ SIĘ NA NOWE SMAKI!” (pomysł Anity).
