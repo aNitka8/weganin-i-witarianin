@@ -242,6 +242,12 @@ html[data-mode="dark"] .dish summary { color: #7fd0da; }
 .disc[open] summary::after { content: ' ▴'; }
 
 /* serduszko przy haśle */
-.tagline .smak { width: 1.6em; height: 1.6em; vertical-align: -.45em; filter: drop-shadow(0 3px 6px rgba(239,93,111,.35)); animation: oddech 3s ease-in-out infinite; }
+.tagline .smak { flex: none; width: 2em; height: 2em; vertical-align: -.45em; filter: drop-shadow(0 3px 6px rgba(239,93,111,.35)); animation: oddech 3s ease-in-out infinite; }
 @keyframes oddech { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.09); } }
 @media (prefers-reduced-motion: reduce) { .tagline .smak { animation: none; } }
+
+/* hasło: delikatne, mniejsze, czcionką jak podpis */
+.discwrap .tagline { display: flex; justify-content: center; align-items: center; gap: .45rem; font-size: 1.3rem !important; font-weight: 600; letter-spacing: .06em; white-space: nowrap; }
+.tagline span { background: linear-gradient(90deg, #1c6f7a, #4bb08a); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .3rem; }
+html[data-mode="dark"] .tagline span { background-image: linear-gradient(90deg, #7fd0da, #8fd6b4); }
+@media (max-width: 370px) { .discwrap .tagline { font-size: 1.1rem !important; } }

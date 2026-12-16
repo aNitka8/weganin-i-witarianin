@@ -1,5 +1,8 @@
 # Historia zmian
 
+## v0.27.0
+- Hasło mniejsze, turkusowo-zielone; ikonka: poziomka w kształcie serca.
+
 ## v0.26.0
 - Przy haśle serduszko z listkiem (img/smak.svg) zamiast globusa.
 

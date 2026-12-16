@@ -81,7 +81,7 @@
     return h('div', { class: 'discwrap' },
       h('div', { class: 'disc' }, h('p', {}, h('b', {}, '💡 Dobrze wiedzieć: '), 'wartości kalorii, białka i witamin w aplikacji są orientacyjne, więc warto je samodzielnie sprawdzać. W sprawach zdrowotnych pomocny będzie ', front ? [h('b', {}, 'S'), 'zaman, ', h('b', {}, 'W'), 'iedźma lub ', h('b', {}, 'A'), 'strolog, a przy cukrzycy ', h('b', {}, 'Z'), 'nachor.'] : 'lekarz lub dietetyk.'),
         h('details', {}, h('summary', {}, 'Skąd te informacje?'), h('p', {}, 'Dzienne normy pochodzą z „Norm żywienia dla populacji Polski” (NIZP PZH, 2024), a ostrzeżenia o produktach z Głównego Inspektoratu Sanitarnego. Pozostałe porady to ogólna wiedza o żywieniu. Lekarz ich osobiście nie sprawdzał, więc traktuj je jak życzliwą podpowiedź 🙂'))),
-      h('p', { class: 'tagline' }, h('img', { class: 'smak', src: 'img/smak.svg', alt: '' }), ' OTWÓRZ SIĘ NA NOWE SMAKI!'),
+      h('p', { class: 'tagline' }, h('img', { class: 'smak', src: 'img/smak.svg', alt: '' }), h('span', {}, 'OTWÓRZ SIĘ NA NOWE SMAKI!')),
       h('p', { class: 'sign' }, 'stworzone przez: aNitka ;)'));
   }
   function viewChoose() {
