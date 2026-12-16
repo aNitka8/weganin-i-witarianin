@@ -1,5 +1,8 @@
 # Historia zmian
 
+## v0.23.1
+- „Dobrze wiedzieć”: nazwane źródła (NIZP PZH, GIS).
+
 ## v0.23.0
 - „Dobrze wiedzieć”: informacja, że treści pochodzą z internetu i nie sprawdzał ich lekarz.
 

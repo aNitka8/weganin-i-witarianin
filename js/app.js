@@ -80,7 +80,7 @@
   function disclaimer(front) {
     return h('div', { class: 'discwrap' },
       h('div', { class: 'disc' }, h('p', {}, h('b', {}, '💡 Dobrze wiedzieć: '), 'wartości kalorii, białka i witamin w aplikacji są orientacyjne, więc warto je samodzielnie sprawdzać. W sprawach zdrowotnych pomocny będzie ', front ? [h('b', {}, 'S'), 'zaman, ', h('b', {}, 'W'), 'iedźma lub ', h('b', {}, 'A'), 'strolog.'] : 'lekarz lub dietetyk.'),
-        h('p', {}, 'Informacje w aplikacji zebraliśmy z internetu i ogólnej wiedzy, a lekarz ich osobiście nie sprawdzał. Traktuj je jak życzliwą podpowiedź 🙂')),
+        h('p', {}, 'Dzienne normy pochodzą z „Norm żywienia dla populacji Polski” (NIZP PZH, 2024), a ostrzeżenia o produktach z Głównego Inspektoratu Sanitarnego. Pozostałe porady to ogólna wiedza o żywieniu. Lekarz ich osobiście nie sprawdzał, więc traktuj je jak życzliwą podpowiedź 🙂')),
       h('p', { class: 'tagline' }, '🌍 OTWÓRZ SIĘ NA NOWE SMAKI!'),
       h('p', { class: 'sign' }, 'stworzone przez: aNitka ;)'));
   }
