@@ -1,5 +1,8 @@
 # Historia zmian
 
+## v0.18.0
+- „Wiedza”: dział „Coś Ci dolega?” (21 niedoborów, wyszukiwarka po objawach). Treść z ogólnej wiedzy, nie weryfikował specjalista.
+
 ## v0.17.0
 - Ciekawostka dnia: wąski pasek zamiast dużej karteczki.
 

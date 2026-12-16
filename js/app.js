@@ -345,8 +345,29 @@
   }
 
   /* ===== Wiedza ===== */
+  function symptomBox() {
+    var out = h('div', {});
+    var inp = h('input', { class: 'inp', type: 'search', placeholder: 'np. skurcze, zmęczenie, włosy, magnez', 'aria-label': 'Szukaj objawu lub witaminy' });
+    function draw() {
+      var q = WIW.plain(inp.value);
+      var list = WIW.symptoms.filter(function (x) { return !q || WIW.plain(x[0] + ' ' + x[1]).indexOf(q) >= 0; });
+      out.innerHTML = '';
+      if (!list.length) add(out, h('p', { class: 'muted' }, 'Nie mam tego na liście. Wpisz jedno słowo, np. „włosy”. Jeśli coś Cię niepokoi, idź do lekarza.'));
+      add(out, list.map(function (x) {
+        return h('details', { class: 'canrow' }, h('summary', {}, x[0]), h('p', {}, h('b', {}, 'Możliwe objawy braku: '), x[1]), h('p', {}, h('b', {}, 'Gdzie jest: '), x[2]), h('p', {}, h('b', {}, 'Uwaga: '), x[3]));
+      }));
+    }
+    inp.addEventListener('input', draw);
+    draw();
+    return h('section', { class: 'kcard' }, h('h2', {}, '🩺 Coś Ci dolega?'),
+      h('p', { class: 'muted small' }, 'To ciekawostka, nie diagnoza. Te same objawy mają wiele przyczyn: zrób badania i porozmawiaj z lekarzem.'),
+      h('p', { class: 'small' }, '🚑 Ból w klatce, omdlenie, duszność, nierówne bicie serca albo nagłe drętwienie jednej strony ciała: dzwoń pod 112.'),
+      inp, out,
+      h('p', { class: 'muted small' }, 'Więcej: ', WIW.symptomLinks.map(function (l, i) { return [i ? ' · ' : '', h('a', { href: l[1], target: '_blank', rel: 'noopener' }, l[0])]; })));
+  }
   function viewKnow() {
     put(h('h1', {}, 'Wiedza: ' + D().name),
+      symptomBox(),
       WIW.knowledge[S.diet].map(function (b) {
         return h('section', { class: 'kcard' }, h('h2', {}, b.ico + ' ' + b.t), h('ul', {}, b.items.map(function (i) { return h('li', {}, i); })));
       }),
