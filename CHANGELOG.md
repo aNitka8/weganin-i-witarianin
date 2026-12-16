@@ -1,5 +1,8 @@
 # Historia zmian
 
+## v0.26.0
+- Przy haśle serduszko z listkiem (img/smak.svg) zamiast globusa.
+
 ## v0.25.0
 - „Dobrze wiedzieć”: pierwsza część widoczna (dopisany „znachor” przy cukrzycy), źródła pod „Skąd te informacje?”.
 
