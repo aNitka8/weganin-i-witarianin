@@ -20,7 +20,7 @@ window.WIW = window.WIW || {};
       function flush() { if (cur.length) out.push(cur.join(' ')); cur = []; hasHead = false; }
       part.split(/\s+/).filter(Boolean).forEach(function (word) {
         var p = WIW.plain(word), linked = cur.length && LINK.test(WIW.plain(cur[cur.length - 1]));
-        if (!linked && hasHead && (HEADS[p] || UNIT.test(p))) flush();
+        if (!linked && hasHead && (HEADS[p] || UNIT.test(p) || /^\d+([.,]\d+)?$/.test(word))) flush();
         cur.push(word);
         if (HEADS[p]) hasHead = true;
       });
@@ -40,6 +40,7 @@ window.WIW = window.WIW || {};
       var done = '', live = '';
       for (var i = 0; i < e.results.length; i++) { var t = e.results[i][0].transcript; if (e.results[i].isFinal) done += t + ', '; else live += t; }
       if (live) on.live(live);
+      if (done && on.text) { on.text(done.replace(/, $/, '')); return; }
       if (done) { var items = WIW.splitSpoken(done); if (items.length) on.items(items); }
     };
     r.onerror = function (e) {
@@ -50,5 +51,52 @@ window.WIW = window.WIW || {};
     r.onend = function () { active = null; on.state(false); };
     window.addEventListener('hashchange', function () { if (active === r) r.abort(); }, { once: true });
     try { r.start(); active = r; on.state(true); } catch (e) { on.error('Mikrofon nie zadziałał. Spróbuj jeszcze raz.'); }
+  };
+})();
+
+/* Mikrofon przy polach „Mojego przepisu” */
+(function () {
+  var NUM = { jeden: 1, jedna: 1, jedno: 1, dwa: 2, dwie: 2, trzy: 3, cztery: 4, piec: 5, szesc: 6, siedem: 7, osiem: 8, dziewiec: 9, dziesiec: 10, dwanascie: 12, pietnascie: 15, dwadziescia: 20, trzydziesci: 30, czterdziesci: 40, piecdziesiat: 50, szescdziesiat: 60, dziewiecdziesiat: 90 };
+  WIW.spokenNumber = function (text, minutes) {
+    var t = WIW.plain(text).replace(/[.!?]+$/, '');
+    if (minutes) {
+      if (/poltorej godziny/.test(t)) return 90;
+      if (/pol godziny/.test(t)) return 30;
+      if (/kwadrans/.test(t)) return 15;
+    }
+    var m = t.match(/\d+/), n = m ? +m[0] : 0;
+    if (!m) t.split(/\s+/).forEach(function (w) { if (NUM[w]) n += NUM[w]; });
+    if (minutes && /godzin/.test(t)) n = (n || 1) * 60;
+    return n || null;
+  };
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  /* kind: 'name' | 'minutes' | 'number' | 'ing' | 'steps' */
+  WIW.spokenInto = function (old, text, kind) {
+    text = String(text).trim();
+    if (kind === 'minutes' || kind === 'number') { var n = WIW.spokenNumber(text, kind === 'minutes'); return n === null ? old : String(n); }
+    if (kind === 'name') return cap(text.replace(/[.!?]+$/, ''));
+    var lines = kind === 'ing'
+      ? WIW.splitSpoken(text.replace(/(\d),(\d)/g, '$1.$2')).map(function (x) { return x.replace(/(\d)\.(\d)/g, '$1,$2'); })
+      : text.split(/[.!?]+(?:\s+|$)|\s*(?:nowa linia|nowy krok|następny krok)\s*/i).map(function (x) { return cap(x.trim()); }).filter(Boolean);
+    return (old.trim() ? old.replace(/\s+$/, '') + '\n' : '') + lines.join('\n');
+  };
+  WIW.micField = function (field, kind, say) {
+    var row = document.createElement('div'), b = document.createElement('button'), live = document.createElement('small'), box = document.createElement('div');
+    row.className = 'vrow'; live.className = 'muted vlive';
+    b.type = 'button'; b.className = 'btn mic small'; b.textContent = '🎤'; b.setAttribute('aria-label', 'Powiedz: ' + (field.placeholder || '').split('\n')[0]);
+    b.onclick = function () {
+      WIW.dictate({
+        state: function (on) { b.classList.toggle('on', on); if (!on) live.textContent = ''; },
+        live: function (t) { live.textContent = t + '…'; },
+        text: function (t) {
+          var v = WIW.spokenInto(field.value, t, kind);
+          if (v === field.value && (kind === 'minutes' || kind === 'number')) say('Powiedz samą liczbę'); else field.value = v;
+          live.textContent = '';
+        },
+        error: say
+      });
+    };
+    row.appendChild(field); row.appendChild(b); box.appendChild(row); box.appendChild(live);
+    return box;
   };
 })();

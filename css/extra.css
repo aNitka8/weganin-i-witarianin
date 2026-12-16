@@ -251,3 +251,9 @@ html[data-mode="dark"] .dish summary { color: #7fd0da; }
 .tagline span { background: linear-gradient(90deg, #1c6f7a, #4bb08a); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .3rem; }
 html[data-mode="dark"] .tagline span { background-image: linear-gradient(90deg, #7fd0da, #8fd6b4); }
 @media (max-width: 370px) { .discwrap .tagline { font-size: 1.1rem !important; } }
+
+/* mikrofon przy polach przepisu */
+.vrow { display: flex; gap: .4rem; align-items: flex-start; }
+.vrow .inp { flex: 1; min-width: 0; }
+.vrow .btn.mic.small { font-size: 1.1rem; padding: .45rem .6rem; width: auto; }
+.vlive { display: block; }

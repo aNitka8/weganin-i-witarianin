@@ -1,5 +1,8 @@
 # Historia zmian
 
+## v0.28.0
+- Mikrofon w „Moim przepisie”: można mówić zamiast pisać.
+
 ## v0.27.5
 - Mniejsza poziomeczka przy haśle.
 

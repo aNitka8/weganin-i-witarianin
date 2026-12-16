@@ -430,7 +430,8 @@
       steps: h('textarea', { class: 'inp', rows: '6', placeholder: 'Kroki, każdy w nowej linii.' })
     };
     put(h('a', { class: 'back', href: '#/recipes' }, '← Przepisy'), h('h1', {}, 'Mój przepis'), h('p', { class: 'muted' }, 'Zostanie w dziale: ' + D().ico + ' ' + D().name),
-      f.title, f.cat, f.time, f.serv, f.ing, f.steps,
+      h('p', { class: 'muted' }, '🎤 Dotknij mikrofonu i mów. Potem możesz poprawić tekst palcem.'),
+      WIW.micField(f.title, 'name', toast), f.cat, WIW.micField(f.time, 'minutes', toast), WIW.micField(f.serv, 'number', toast), WIW.micField(f.ing, 'ing', toast), WIW.micField(f.steps, 'steps', toast),
       h('button', { class: 'btn block', onclick: function () {
         var ing = f.ing.value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean), st = f.steps.value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
         if (!f.title.value.trim() || !ing.length || !st.length) { toast('Uzupełnij nazwę, składniki i kroki'); return; }
