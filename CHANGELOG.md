@@ -1,5 +1,8 @@
 # Historia zmian
 
+## v0.15.0
+- Kafelki: małe okrągłe ikonki z podpisem (3 w rzędzie).
+
 ## v0.14.0
 - Informacje dnia na stronie startowej: bez ramki, mniejsze, rozwijane („więcej”).
 
