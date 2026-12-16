@@ -1,5 +1,8 @@
 # Historia zmian
 
+## v0.14.0
+- Informacje dnia na stronie startowej: bez ramki, mniejsze, rozwijane („więcej”).
+
 ## v0.13.0
 - Przełącznik „Jem bez glutenu”: zamienniki w przepisach, filtr „Bez zamian”, gluten w skanerze, sprawdzaniu składu, zakupach, karcie dla kelnera i „W pobliżu”; poradnik `#/gluten`.
 

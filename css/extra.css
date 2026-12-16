@@ -159,13 +159,17 @@ html[data-mode="dark"] .wplot i { background: #3f9ba6; }
 .prodchips .on { background: #1c6f7a; color: #fff; }
 
 /* v0.31.0: dzisiaj */
-.today { display: flex; flex-direction: column; gap: .2rem; background: var(--surface); border: 2px solid #1c6f7a; border-radius: 16px; padding: .6rem .9rem; margin: .4rem 0; font-size: .9rem; }
-.today p { margin: .15rem 0; }
-.today small { display: block; opacity: .75; }
-.today small::first-letter { text-transform: uppercase; }
-.today .holiday { font-size: 1.1rem; }
+.today { margin: 0 0 .5rem; font-size: .8rem; text-align: center; opacity: .85; }
+.today summary { list-style: none; cursor: pointer; line-height: 1.5; padding: .15rem 0; }
+.today summary::-webkit-details-marker { display: none; }
+.today summary small { display: inline-block; }
+.today summary small::first-letter { text-transform: uppercase; }
+.today summary small::after { content: ' · '; white-space: pre; }
+.today summary em { font-style: normal; font-weight: 700; white-space: nowrap; margin-left: .4rem; }
+.today[open] summary em { display: none; }
+.today p { margin: .25rem 0; }
 .today .proverb { font-style: italic; }
-.today a { align-self: flex-end; font-size: .8rem; font-weight: 700; color: inherit; }
+.today a { display: inline-block; font-weight: 700; color: inherit; }
 .dayrow { display: flex; gap: .5rem; }
 .dayrow .inp { flex: 1; }
 

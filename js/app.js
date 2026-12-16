@@ -428,10 +428,10 @@
   function longDate(d) { return d.toLocaleDateString('pl-PL', { weekday: 'long', day: 'numeric', month: 'long' }); }
   function todayCard() {
     var t = WIW.today(new Date(), S.days), who = t.saints ? t.saints.split(', ') : [];
-    return h('section', { class: 'today' },
-      h('small', {}, longDate(t.date)),
-      t.names.length ? h('b', { class: 'holiday' }, '🎉 ' + t.names.slice(0, 3).join(' · ')) : null,
-      who.length ? h('details', {}, h('summary', {}, '🎂 Imieniny: ' + who.slice(0, 3).join(', ') + (who.length > 3 ? '…' : '')), h('p', {}, t.saints)) : null,
+    return h('details', { class: 'today' },
+      h('summary', {}, h('small', {}, longDate(t.date)), t.names.length ? h('span', {}, '🎉 ' + t.names[0]) : null, h('em', {}, 'więcej ▾')),
+      t.names.length > 1 ? h('p', {}, '🎉 ' + t.names.slice(1, 3).join(' · ')) : null,
+      who.length ? h('p', {}, '🎂 Imieniny: ' + t.saints) : null,
       h('p', { class: 'proverb' }, '„' + t.proverb + '”'),
       h('p', {}, h('b', {}, 'Porada dnia: '), t.tip),
       h('a', { href: '#/days' }, 'Kalendarz świąt ›'));
