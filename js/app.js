@@ -355,7 +355,7 @@
       out.innerHTML = '';
       if (!list.length) add(out, h('p', { class: 'muted' }, 'Nie mam tego na liście. Wpisz jedno słowo, np. „włosy”. Jeśli coś Cię niepokoi, idź do lekarza.'));
       add(out, list.map(function (x) {
-        return h('details', { class: 'canrow' }, h('summary', {}, x[0]), h('p', {}, h('b', {}, 'Możliwe objawy braku: '), x[1]), h('p', {}, h('b', {}, 'Gdzie jest: '), x[2]), h('p', {}, h('b', {}, 'Uwaga: '), x[3]));
+        return h('details', { class: 'canrow' }, h('summary', {}, x[0]), h('p', {}, h('b', {}, 'Możliwe objawy braku: '), x[1]), h('p', {}, h('b', {}, 'Gdzie jest: '), x[2]), h('p', {}, h('b', {}, 'Uwaga: '), x[3]), WIW.nutri.rankOf(x[0]) !== null ? h('p', {}, h('a', { href: '#/top/' + WIW.nutri.rankOf(x[0]) }, 'W czym jest najwięcej? →')) : null);
       }));
     }
     inp.addEventListener('input', draw);
@@ -368,6 +368,7 @@
   }
   function viewKnow() {
     put(h('h1', {}, 'Wiedza: ' + D().name),
+      WIW.nutri.tiles(),
       symptomBox(),
       WIW.knowledge[S.diet].map(function (b) {
         return h('section', { class: 'kcard' }, h('h2', {}, b.ico + ' ' + b.t), h('ul', {}, b.items.map(function (i) { return h('li', {}, i); })));
@@ -935,12 +936,12 @@
   }
 
   /* ===== Router ===== */
-  var TAB = { '': 'home', home: 'home', plan: 'plan', fridge: 'recipes', add: 'recipes', recipes: 'recipes', recipe: 'recipes', counter: 'counter', shop: 'shop', check: 'check', products: 'check', health: 'check', plu: 'check', labels: 'check', signs: 'check', eggs: 'check', season: 'home', days: 'home', swaps: 'know', hidden: 'know', card: 'know', near: 'home', backup: 'home', gluten: 'know', know: 'know' };
+  var TAB = { '': 'home', home: 'home', plan: 'plan', fridge: 'recipes', add: 'recipes', recipes: 'recipes', recipe: 'recipes', counter: 'counter', shop: 'shop', check: 'check', products: 'check', health: 'check', plu: 'check', labels: 'check', signs: 'check', eggs: 'check', season: 'home', days: 'home', swaps: 'know', hidden: 'know', card: 'know', near: 'home', backup: 'home', gluten: 'know', know: 'know', top: 'know', daily: 'know', duos: 'know', cooking: 'know' };
   function route() {
     var p = location.hash.replace(/^#\/?/, '').split('/');
     var v = p[0];
     Array.prototype.forEach.call(document.querySelectorAll('#tabs a'), function (a) { a.classList.toggle('on', a.getAttribute('data-t') === TAB[v]); });
-    ({ '': viewChoose, home: viewHome, recipes: viewRecipes, recipe: function () { viewRecipe(p[1]); }, plan: viewPlan, fridge: viewFridge, add: viewAdd, shop: viewShop, counter: viewCounter, check: viewCheck, know: viewKnow, products: viewProducts, health: viewHealth, plu: viewPlu, labels: viewLabels, signs: viewSigns, season: viewSeason, eggs: viewEggs, days: viewDays, swaps: viewSwaps, hidden: viewHidden, card: viewCard, near: viewNear, backup: viewBackup, gluten: viewGluten }[v] || viewChoose)();
+    ({ '': viewChoose, home: viewHome, recipes: viewRecipes, recipe: function () { viewRecipe(p[1]); }, plan: viewPlan, fridge: viewFridge, add: viewAdd, shop: viewShop, counter: viewCounter, check: viewCheck, know: viewKnow, products: viewProducts, health: viewHealth, plu: viewPlu, labels: viewLabels, signs: viewSigns, season: viewSeason, eggs: viewEggs, days: viewDays, swaps: viewSwaps, hidden: viewHidden, card: viewCard, near: viewNear, backup: viewBackup, gluten: viewGluten, top: function () { WIW.nutri.top(p[1]); }, daily: WIW.nutri.daily, duos: WIW.nutri.duos, cooking: WIW.nutri.cooking }[v] || viewChoose)();
   }
   var sw = document.getElementById('sw');
   Object.keys(WIW.diets).forEach(function (k) {

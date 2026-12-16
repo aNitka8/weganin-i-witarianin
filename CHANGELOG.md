@@ -1,5 +1,8 @@
 # Historia zmian
 
+## v0.20.0
+- „Wiedza o jedzeniu”: ranking „Gdzie najwięcej?”, dzienne zapotrzebowanie (normy NIZP PZH 2024), duety w jedzeniu, jak nie tracić witamin.
+
 ## v0.19.0
 - Wyszukiwarka objawów znajduje też odmienione słowa (np. „włosy” i „włosów”).
 
