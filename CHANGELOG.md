@@ -1,5 +1,8 @@
 # Historia zmian
 
+## v0.13.0
+- Przełącznik „Jem bez glutenu”: zamienniki w przepisach, filtr „Bez zamian”, gluten w skanerze, sprawdzaniu składu, zakupach, karcie dla kelnera i „W pobliżu”; poradnik `#/gluten`.
+
 ## v0.12.0
 - Zamienniki, „Czy to roślinne?”, karta dla kelnera (12 języków), w pobliżu, kopia danych.
 

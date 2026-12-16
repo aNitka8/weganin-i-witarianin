@@ -168,3 +168,13 @@ html[data-mode="dark"] .wplot i { background: #3f9ba6; }
 .today a { align-self: flex-end; font-size: .8rem; font-weight: 700; color: inherit; }
 .dayrow { display: flex; gap: .5rem; }
 .dayrow .inp { flex: 1; }
+
+/* bez glutenu */
+.gfbox { margin: .8rem 0; text-align: center; }
+.gfbtn { display: flex; justify-content: space-between; align-items: center; width: 100%; font: inherit; font-weight: 800; padding: .8rem 1rem; border-radius: 14px; border: 2px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer; }
+.gfbtn b { border-radius: 999px; padding: .15rem .8rem; background: var(--surface2); }
+.gfbtn.on { border-color: #1c6f7a; }
+.gfbtn.on b { background: #1c6f7a; color: #fff; }
+.gflink { display: inline-block; margin-top: .35rem; font-size: .85rem; color: var(--text); }
+.gfb { display: block; font-weight: 700; }
+.gfcard { border-color: #1c6f7a; }

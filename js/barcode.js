@@ -18,6 +18,16 @@ window.WIW = window.WIW || {};
     });
   }
 
+  /* dokłada ocenę glutenu; zielony tylko z oznaczeniem „bez glutenu” w bazie */
+  function gluten(p, res, out, dietNo, name) {
+    var has = function (list, tag) { return (list || []).indexOf(tag) >= 0; };
+    var yes = has(p.allergens_tags, 'en:gluten') || res.bad.some(function (b) { return b.kind === 'gluten'; });
+    if (yes) { out.kind = 'no'; out.msg = '⛔ Ma gluten' + (dietNo ? ' i nie dla diety: ' + name : ''); return; }
+    if (dietNo) { out.kind = 'no'; out.msg = '⛔ Nie dla diety: ' + name; return; }
+    if (has(p.traces_tags, 'en:gluten')) { out.kind = 'warn'; out.msg = '⚠️ Może zawierać ślady glutenu'; }
+    else if (!has(p.labels_tags, 'en:no-gluten')) { out.kind = 'warn'; out.msg = '⚠️ Baza nie potwierdza, że jest bez glutenu. Szukaj przekreślonego kłosa.'; }
+  }
+
   /* ocena produktu dla diety; zielony tylko przy oznaczeniu w bazie */
   WIW.judge = function (p, analyze) {
     var has = function (list, tag) { return (list || []).indexOf(tag) >= 0; };
@@ -33,6 +43,7 @@ window.WIW = window.WIW || {};
     else if (labelled && diet !== 'raw' && diet !== 'fruit') { out.kind = 'ok'; out.msg = '✅ Pasuje według bazy. Zerknij na etykietę.'; }
     else if (!pl) { out.kind = 'warn'; out.msg = '⚠️ Skład w bazie jest w obcym języku. Sprawdź etykietę.'; }
     else { out.kind = 'warn'; out.msg = '⚠️ Nie widzę nic zakazanego, ale baza tego nie potwierdza. Sprawdź etykietę.'; }
+    if (WIW.gf && WIW.gf()) gluten(p, res, out, animal || has(p.ingredients_analysis_tags, 'en:non-' + tag) || res.bad.some(function (b) { return b.kind !== 'gluten'; }), name);
     return out;
   };
 

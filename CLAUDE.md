@@ -18,4 +18,5 @@ Właścicielka: Anita (nietechniczna, po polsku, prosto). Rób sama, nie każ je
 ## Moduły wspólne z apką Aldony
 - `js/{days,today,labels,plu,health,alerts,tracker,voice,shop,products,scan,barcode}.js`, `css/extra.css`. Poprawkę w jednej apce rozważ też w drugiej.
 - Obie apki mają ten sam adres (anitka8.github.io): klucze localStorage i nazwy cache MUSZĄ być różne (`wiw-` / `bga-`).
+- `js/gluten.js`: tryb bez glutenu (`S.gf`, niezależny od diety). Słowniki BAD/MAYBE/GOOD to kopia z `facts.js` Aldony. Nowy składnik z glutenem w przepisie musi łapać się w `SWAPS`.
 - `gis.json` zapisuje bot (`.github/workflows/gis.yml`): przed pushem `git pull --rebase`.

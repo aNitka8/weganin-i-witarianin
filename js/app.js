@@ -2,10 +2,10 @@
 (function () {
   'use strict';
   var KEY = 'wiw-v1';
-  var S = { diet: 'vegan', shop: [], fav: [], mine: [], plan: {}, log: {}, goals: {}, water: {}, profile: {}, days: {}, mode: 'light', q: '', cat: 'Wszystkie' };
+  var S = { diet: 'vegan', shop: [], fav: [], mine: [], plan: {}, log: {}, goals: {}, water: {}, profile: {}, days: {}, gf: false, mode: 'light', q: '', cat: 'Wszystkie' };
   try { var saved = JSON.parse(localStorage.getItem(KEY)); if (saved) for (var k in saved) S[k] = saved[k]; } catch (e) {}
   if (!WIW.diets[S.diet]) S.diet = 'vegan';
-  function save() { try { localStorage.setItem(KEY, JSON.stringify({ diet: S.diet, shop: S.shop, fav: S.fav, mine: S.mine, plan: S.plan, log: S.log, goals: S.goals, water: S.water, profile: S.profile, days: S.days, mode: S.mode })); } catch (e) {} }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify({ diet: S.diet, shop: S.shop, fav: S.fav, mine: S.mine, plan: S.plan, log: S.log, goals: S.goals, water: S.water, profile: S.profile, days: S.days, gf: S.gf, mode: S.mode })); } catch (e) {} }
 
   function h(tag, attrs) {
     var el = document.createElement(tag);
@@ -41,6 +41,13 @@
     document.documentElement.setAttribute('data-mode', S.mode === 'dark' ? 'dark' : 'light');
     var mb = document.getElementById('modeBtn'); if (mb) mb.textContent = S.mode === 'dark' ? '☀️' : '🌙';
     Array.prototype.forEach.call(document.querySelectorAll('#sw button'), function (b) { b.classList.toggle('on', b.getAttribute('data-diet') === S.diet); });
+  }
+
+  function gfSwitch() {
+    return h('div', { class: 'gfbox' },
+      h('button', { class: 'gfbtn' + (S.gf ? ' on' : ''), role: 'switch', 'aria-checked': S.gf ? 'true' : 'false', onclick: function () { S.gf = !S.gf; S.cat = 'Wszystkie'; save(); toast(S.gf ? 'Sprawdzam też gluten' : 'Nie sprawdzam glutenu'); var y = window.scrollY; route(); window.scrollTo(0, y); } },
+        h('span', {}, '🌾 Jem bez glutenu'), h('b', {}, S.gf ? 'TAK' : 'NIE')),
+      h('a', { class: 'gflink', href: '#/gluten' }, 'Co to zmienia? Poradnik →'));
   }
 
   /* ===== Wybór: Weganin / Witarianin ===== */
@@ -79,6 +86,7 @@
   function viewChoose() {
     put(h('h1', { class: 'center' }, 'Co dziś jemy?'), todayCard(), alertBanner(), h('p', { class: 'muted center' }, 'Wybierz swoją drogę:'),
       h('div', { class: 'choices' }, choice('vegan'), choice('raw'), choice('veg'), choice('fruit')),
+      gfSwitch(),
       h('button', { class: 'btn block scanbtn', onclick: scanCode }, '🔍 Sprawdź produkt w sklepie'),
       h('div', { class: 'quick' },
         quick('🧮', 'Licznik', 'Kalorie, woda, witaminy', '#/counter'),
@@ -101,6 +109,7 @@
     var day = list[Math.floor(Date.now() / 864e5) % list.length];
     put(
       h('div', { class: 'hero' }, h('div', { class: 'big' }, d.ico), h('h1', {}, d.name), h('p', {}, d.lead)),
+      gfSwitch(),
       h('h2', {}, 'Przepis na dziś'),
       recipeCard(day),
       h('div', { class: 'quick' },
@@ -112,6 +121,7 @@
         quick('🏷️', 'Czytam etykiety', 'Kody, znaczki, zdrowie', '#/labels'),
         quick('⭐', 'Moje produkty', 'Sprawdzone w sklepie', '#/products'),
         quick('🍓', 'Teraz w sezonie', 'Owoce i warzywa', '#/season'),
+        quick('🌾', 'Bez glutenu', 'Poradnik i pułapki', '#/gluten'),
         quick('💡', 'Wiedza', 'Zasady i porady', '#/know')),
       triviaCard(),
       h('button', { class: 'btn ghost block', onclick: function () { go('#/'); } }, '↩ Zmień dietę'),
@@ -127,18 +137,21 @@
     var fav = S.fav.indexOf(r.id) >= 0;
     return h('a', { class: 'rcard', href: '#/recipe/' + r.id },
       (WIW.imgs && WIW.imgs[r.id]) ? h('img', { class: 'rimg', src: 'img/' + r.id + '.jpg', alt: r.title, loading: 'lazy' }) : h('span', { class: 'rico' }, r.ico),
-      h('span', { class: 'rbody' }, h('b', {}, r.title), h('small', {}, r.cat + ' · ' + r.time + ' min · ' + r.serv + ' por.')),
+      h('span', { class: 'rbody' }, h('b', {}, r.title), h('small', {}, r.cat + ' · ' + r.time + ' min · ' + r.serv + ' por.'), S.gf ? h('small', { class: 'gfb ' + WIW.gluten.recipe(r).kind }, WIW.gluten.badge[WIW.gluten.recipe(r).kind]) : null),
       fav ? h('span', { class: 'rfav' }, '★') : null);
   }
   function viewRecipes() {
     var cats = ['Wszystkie', 'Ulubione'];
     recipes().forEach(function (r) { if (cats.indexOf(r.cat) < 0) cats.push(r.cat); });
+    if (S.gf) cats.splice(2, 0, 'Bez zamian');
+    else if (S.cat === 'Bez zamian') S.cat = 'Wszystkie';
     var box = h('div', { class: 'rlist' });
     function draw() {
       var q = S.q.trim().toLowerCase();
       var out = recipes().filter(function (r) {
         if (S.cat === 'Ulubione' && S.fav.indexOf(r.id) < 0) return false;
-        if (S.cat !== 'Wszystkie' && S.cat !== 'Ulubione' && r.cat !== S.cat) return false;
+        if (S.cat === 'Bez zamian') { if (WIW.gluten.recipe(r).kind === 'swap') return false; }
+        else if (S.cat !== 'Wszystkie' && S.cat !== 'Ulubione' && r.cat !== S.cat) return false;
         if (q && (r.title + ' ' + r.ing.join(' ')).toLowerCase().indexOf(q) < 0) return false;
         return true;
       });
@@ -234,6 +247,7 @@
       pp ? h('button', { class: 'btn block', onclick: function () { addLog(r.title + ' (1 porcja)', pp); toast('Dodano do licznika na dziś'); } }, '🍽️ Zjadłam 1 porcję – dodaj do licznika') : null,
       al.length ? h('p', { class: 'alerg' }, '⚠️ Może zawierać: ' + al.join(', ')) : null,
       vitsOf(r).length ? h('p', { class: 'vit' }, h('b', {}, '🔬 Bogate źródło (orientacyjnie): '), vitsOf(r).join(', '), h('small', {}, ' · wartości szacunkowe, sprawdzaj samodzielnie')) : null,
+      S.gf ? gfRecipe(r) : null,
       h('h2', {}, 'Składniki'),
       h('ul', { class: 'ing' }, r.ing.map(function (i) { return h('li', {}, scaleIng(i, n / r.serv)); })),
       h('button', { class: 'btn', onclick: function () {
@@ -257,6 +271,12 @@
     var c = WIW.imgs && WIW.imgs[r.id]; if (!c) return null;
     return h('figure', { class: 'photo' }, h('img', { src: 'img/' + r.id + '.jpg', alt: r.title }),
       h('figcaption', {}, 'Zdjęcie poglądowe: ' + c.author + ', ' + c.license + ', ', h('a', { href: c.url, target: '_blank', rel: 'noopener' }, 'Wikimedia Commons')));
+  }
+
+  function gfRecipe(r) {
+    var g = WIW.gluten.recipe(r);
+    if (g.kind === 'ok') return h('div', { class: 'verdict ok' }, '✅ W składnikach nie widzę glutenu.');
+    return h('section', { class: 'kcard gfcard' }, h('h2', {}, g.kind === 'swap' ? '🌾 Żeby było bez glutenu' : '🔎 Bez glutenu: sprawdź'), h('ul', {}, g.tips.map(function (t) { return h('li', {}, t); })));
   }
 
   /* ===== Czy mogę to zjeść? ===== */
@@ -283,7 +303,8 @@
       }
       if (found) { var key = it + found[1]; if (!seen[key]) { seen[key] = 1; bad.push({ item: it, kind: found[0], why: found[1] }); } }
     });
-    return { n: items.length, bad: bad };
+    var g = S.gf ? WIW.gluten.analyze(text) : { bad: [], maybe: [] };
+    return { n: items.length, bad: bad.concat(g.bad), maybe: g.maybe };
   }
   function viewCheck() {
     var ta = h('textarea', { class: 'inp', rows: '5', placeholder: 'Wklej lub wpisz składniki, oddzielone przecinkami.\nNp.: mąka pszenna, woda, mleko, cukier, jajka, sól' });
@@ -294,20 +315,28 @@
       var animal = r.bad.filter(function (b) { return b.kind === 'animal'; });
       var cooked = r.bad.filter(function (b) { return b.kind === 'cooked'; });
       var notfruit = r.bad.filter(function (b) { return b.kind === 'notfruit'; });
+      var glu = r.bad.filter(function (b) { return b.kind === 'gluten'; });
+      function row(b) { return h('li', {}, h('b', {}, b.item), ' – ' + b.why); }
+      function maybeList() { if (r.maybe.length) { add(out, h('h3', {}, '🌾 Gluten: do sprawdzenia')); add(out, h('ul', { class: 'bad' }, r.maybe.map(row))); } }
       if (!r.bad.length) {
-        add(out, h('div', { class: 'verdict ok' }, '✅ Nie znalazłam niczego zakazanego.'),
+        add(out, r.maybe.length ? h('div', { class: 'verdict warn' }, '⚠️ Sprawdź gluten przed zjedzeniem') : h('div', { class: 'verdict ok' }, '✅ Nie znalazłam niczego zakazanego.'));
+        maybeList();
+        add(out,
           h('p', { class: 'muted' }, 'To szybka kontrola po słowach. Zawsze sprawdź też całą etykietę (np. „ślady mleka”, aromaty, E-dodatki).'));
         add(out, WIW.healthBox({ ingredients_text_pl: ta.value }, true));
         return;
       }
-      add(out, h('div', { class: 'verdict no' }, '⚠️ To raczej nie dla: ' + D().name));
+      add(out, h('div', { class: 'verdict no' }, glu.length === r.bad.length ? '⛔ Zawiera gluten. Nie jedz.' : '⚠️ To raczej nie dla: ' + D().name));
+      if (glu.length) { add(out, h('h3', {}, '🌾 Gluten')); add(out, h('ul', { class: 'bad' }, glu.map(row))); }
+      maybeList();
       add(out, WIW.healthBox({ ingredients_text_pl: ta.value }));
       if (animal.length) add(out, h('h3', {}, 'Składniki odzwierzęce'), h('ul', { class: 'bad' }, animal.map(function (b) { return h('li', {}, h('b', {}, b.item), ' – ' + b.why); })));
       if (cooked.length) add(out, h('h3', {}, 'Obrobione cieplnie lub przetworzone'), h('ul', { class: 'bad' }, cooked.map(function (b) { return h('li', {}, h('b', {}, b.item), ' – ' + b.why); })));
       if (notfruit.length) add(out, h('h3', {}, 'To nie owoc, orzech ani nasiono'), h('ul', { class: 'bad' }, notfruit.map(function (b) { return h('li', {}, h('b', {}, b.item), ' – ' + b.why); })));
       add(out, h('p', { class: 'muted' }, 'To szybka kontrola po słowach, nie 100% pewność. Przy wątpliwościach sprawdź etykietę.'));
     }
-    put(h('h1', {}, 'Czy mogę to zjeść?'), h('p', { class: 'muted' }, 'Sprawdzam dla: ' + D().ico + ' ' + D().name + '. Zmienisz to przyciskiem u góry.'),
+    put(h('h1', {}, 'Czy mogę to zjeść?'), h('p', { class: 'muted' }, 'Sprawdzam dla: ' + D().ico + ' ' + D().name + (S.gf ? ' + 🌾 bez glutenu' : '') + '. Dietę zmienisz przyciskiem u góry.'),
+      gfSwitch(),
       h('button', { class: 'btn block scanbtn', onclick: scanCode }, '▥ Skanuj kod kreskowy'),
       h('button', { class: 'btn block scanbtn', onclick: scanText }, '📷 Czytaj skład aparatem'),
       h('p', { class: 'muted small' }, 'Aparat i baza mogą się mylić. W razie wątpliwości obejrzyj etykietę.'),
@@ -796,7 +825,13 @@
     if (y) window.scrollTo(0, y);
   }
   WIW.diet = function () { return S.diet; };
-  WIW.shopNote = function (t) { return analyze(t, S.diet).bad.length ? { kind: 'no', text: '⛔ nie dla: ' + D().name } : null; };
+  WIW.gf = function () { return !!S.gf; };
+  WIW.shopNote = function (t) {
+    var r = analyze(t, S.diet);
+    if (r.bad.some(function (b) { return b.kind !== 'gluten'; })) return { kind: 'no', text: '⛔ nie dla: ' + D().name };
+    if (r.bad.length) return { kind: 'no', text: '🌾 ma gluten' };
+    return S.gf && r.maybe.length ? { kind: 'warn', text: '🌾 kup bezglutenowe' } : null;
+  };
   WIW.plain = WIW.plain || function (t) { return String(t).toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim(); };
 
   /* ===== Zamienniki ===== */
@@ -824,16 +859,17 @@
     var veg = S.diet === 'veg', c = WIW.cards.filter(function (x) { return x[0] === cardLang; })[0] || WIW.cards[1], pl = WIW.cards[0];
     put(h('h1', {}, 'Karta dla kelnera'), h('p', { class: 'muted' }, 'Wersja: ' + (veg ? 'wegetariańska' : 'wegańska') + '. Wybierz język i pokaż ekran obsłudze.'),
       h('div', { class: 'chips langs' }, WIW.cards.map(function (x) { return h('button', { class: 'chip' + (x[0] === c[0] ? ' on' : ''), onclick: function () { cardLang = x[0]; viewCard(); } }, x[1] + ' ' + x[2]); })),
-      h('section', { class: 'kcard waiter' }, h('p', { lang: c[0] }, c[veg ? 4 : 3])),
-      c[0] !== 'pl' ? h('p', { class: 'muted small' }, 'Po polsku: ' + pl[veg ? 4 : 3]) : null,
+      h('section', { class: 'kcard waiter' }, h('p', { lang: c[0] }, c[veg ? 4 : 3]), S.gf ? h('p', { lang: c[0] }, WIW.gluten.card[c[0]]) : null),
+      c[0] !== 'pl' ? h('p', { class: 'muted small' }, 'Po polsku: ' + pl[veg ? 4 : 3] + (S.gf ? ' ' + WIW.gluten.card.pl : '')) : null,
+      gfSwitch(),
       S.diet === 'raw' || S.diet === 'fruit' ? h('p', { class: 'muted small' }, 'Dla witarian i frutarian to karta wegańska. O surowość dania dopytaj osobno.') : null);
   }
   /* ===== W pobliżu ===== */
   function viewNear() {
     function map(ico, label, query) { return h('a', { class: 'btn block lnk scanbtn', href: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query), target: '_blank', rel: 'noopener' }, ico + ' ' + label); }
-    var v = S.diet === 'veg' ? 'wegetariańska' : 'wegańska';
+    var v = (S.diet === 'veg' ? 'wegetariańska' : 'wegańska') + (S.gf ? ' bezglutenowa' : '');
     put(h('h1', {}, 'W pobliżu'), h('p', { class: 'muted' }, 'Otworzą się Mapy Google. Włącz w telefonie lokalizację.'),
-      map('🍽️', 'Restauracje', 'restauracja ' + v), map('☕', 'Kawiarnie', 'kawiarnia ' + v), map('🛒', 'Sklepy', 'sklep ze zdrową żywnością'), map('🥕', 'Targi i warzywniaki', 'targ warzywny'),
+      map('🍽️', 'Restauracje', 'restauracja ' + v), map('☕', 'Kawiarnie', 'kawiarnia ' + v), map('🛒', 'Sklepy', S.gf ? 'sklep bezglutenowy' : 'sklep ze zdrową żywnością'), map('🥕', 'Targi i warzywniaki', 'targ warzywny'),
       h('a', { class: 'btn ghost lnk', href: '#/card' }, '📇 Karta dla kelnera'));
   }
 
@@ -867,13 +903,22 @@
       h('section', { class: 'kcard' }, h('h2', {}, '2. Przywróć z kopii'), h('p', {}, 'Na nowym telefonie wybierz zapisany plik:'), pick));
   }
 
+  /* ===== Bez glutenu ===== */
+  function viewGluten() {
+    put(h('h1', {}, '🌾 Bez glutenu'), h('p', { class: 'muted' }, 'Dla osób, które jedzą roślinnie i bez glutenu.'), gfSwitch(),
+      S.gf ? h('p', {}, 'Włączone: przepisy pokazują zamienniki, a skaner, lista zakupów i karta dla kelnera uwzględniają gluten.') : h('p', {}, 'Włącz przełącznik, a apka zacznie pilnować glutenu w przepisach, skanerze, zakupach i karcie dla kelnera.'),
+      WIW.gluten.info.map(function (g) { return h('section', { class: 'kcard' }, h('h2', {}, g[0]), h('ul', {}, g[1].map(function (t) { return h('li', {}, t); }))); }),
+      h('button', { class: 'btn block', onclick: scanCode }, '🔍 Sprawdź produkt w sklepie'),
+      h('a', { class: 'btn ghost lnk', href: 'https://anitka8.github.io/bezglutenowa-aldona/', target: '_blank', rel: 'noopener' }, '👩‍🍳 Przepisy Bezglutenowej Aldony (nie wszystkie roślinne)'));
+  }
+
   /* ===== Router ===== */
-  var TAB = { '': 'home', home: 'home', plan: 'plan', fridge: 'recipes', add: 'recipes', recipes: 'recipes', recipe: 'recipes', counter: 'counter', shop: 'shop', check: 'check', products: 'check', health: 'check', plu: 'check', labels: 'check', signs: 'check', eggs: 'check', season: 'home', days: 'home', swaps: 'know', hidden: 'know', card: 'know', near: 'home', backup: 'home', know: 'know' };
+  var TAB = { '': 'home', home: 'home', plan: 'plan', fridge: 'recipes', add: 'recipes', recipes: 'recipes', recipe: 'recipes', counter: 'counter', shop: 'shop', check: 'check', products: 'check', health: 'check', plu: 'check', labels: 'check', signs: 'check', eggs: 'check', season: 'home', days: 'home', swaps: 'know', hidden: 'know', card: 'know', near: 'home', backup: 'home', gluten: 'know', know: 'know' };
   function route() {
     var p = location.hash.replace(/^#\/?/, '').split('/');
     var v = p[0];
     Array.prototype.forEach.call(document.querySelectorAll('#tabs a'), function (a) { a.classList.toggle('on', a.getAttribute('data-t') === TAB[v]); });
-    ({ '': viewChoose, home: viewHome, recipes: viewRecipes, recipe: function () { viewRecipe(p[1]); }, plan: viewPlan, fridge: viewFridge, add: viewAdd, shop: viewShop, counter: viewCounter, check: viewCheck, know: viewKnow, products: viewProducts, health: viewHealth, plu: viewPlu, labels: viewLabels, signs: viewSigns, season: viewSeason, eggs: viewEggs, days: viewDays, swaps: viewSwaps, hidden: viewHidden, card: viewCard, near: viewNear, backup: viewBackup }[v] || viewChoose)();
+    ({ '': viewChoose, home: viewHome, recipes: viewRecipes, recipe: function () { viewRecipe(p[1]); }, plan: viewPlan, fridge: viewFridge, add: viewAdd, shop: viewShop, counter: viewCounter, check: viewCheck, know: viewKnow, products: viewProducts, health: viewHealth, plu: viewPlu, labels: viewLabels, signs: viewSigns, season: viewSeason, eggs: viewEggs, days: viewDays, swaps: viewSwaps, hidden: viewHidden, card: viewCard, near: viewNear, backup: viewBackup, gluten: viewGluten }[v] || viewChoose)();
   }
   var sw = document.getElementById('sw');
   Object.keys(WIW.diets).forEach(function (k) {
