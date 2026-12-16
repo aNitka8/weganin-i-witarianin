@@ -1,5 +1,8 @@
 # Historia zmian
 
+## v0.27.2
+- Listek przy łodyżce poziomki.
+
 ## v0.27.1
 - Poziomka bez bocznych listków, z dłuższym ogonkiem.
 
