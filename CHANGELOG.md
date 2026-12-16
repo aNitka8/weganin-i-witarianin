@@ -1,5 +1,8 @@
 # Historia zmian
 
+## v0.19.0
+- Wyszukiwarka objawów znajduje też odmienione słowa (np. „włosy” i „włosów”).
+
 ## v0.18.0
 - „Wiedza”: dział „Coś Ci dolega?” (21 niedoborów, wyszukiwarka po objawach). Treść z ogólnej wiedzy, nie weryfikował specjalista.
 

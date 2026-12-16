@@ -349,8 +349,9 @@
     var out = h('div', {});
     var inp = h('input', { class: 'inp', type: 'search', placeholder: 'np. skurcze, zmęczenie, włosy, magnez', 'aria-label': 'Szukaj objawu lub witaminy' });
     function draw() {
-      var q = WIW.plain(inp.value);
-      var list = WIW.symptoms.filter(function (x) { return !q || WIW.plain(x[0] + ' ' + x[1]).indexOf(q) >= 0; });
+      /* bez ostatniej litery, żeby „włosy” znalazło też „włosów” */
+      var q = WIW.plain(inp.value).split(' ').filter(Boolean).map(function (w) { return w.length > 4 ? w.slice(0, -1) : w; });
+      var list = WIW.symptoms.filter(function (x) { var t = WIW.plain(x[0] + ' ' + x[1]); return q.every(function (w) { return t.indexOf(w) >= 0; }); });
       out.innerHTML = '';
       if (!list.length) add(out, h('p', { class: 'muted' }, 'Nie mam tego na liście. Wpisz jedno słowo, np. „włosy”. Jeśli coś Cię niepokoi, idź do lekarza.'));
       add(out, list.map(function (x) {
