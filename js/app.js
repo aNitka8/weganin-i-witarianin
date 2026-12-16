@@ -84,6 +84,11 @@
         quick('🧮', 'Licznik', 'Kalorie, woda, witaminy', '#/counter'),
         quick('⭐', 'Moje produkty', 'Mój notes zakupowy', '#/products'),
         quick('🏷️', 'Czytam etykiety', 'Kody, znaczki, zdrowie', '#/labels'),
+        quick('🔄', 'Czym zastąpić?', 'Jajka, mleko, ser', '#/swaps'),
+        quick('🕵️', 'Czy to roślinne?', 'Ukryte składniki', '#/hidden'),
+        quick('📇', 'Karta dla kelnera', '12 języków', '#/card'),
+        quick('📍', 'W pobliżu', 'Restauracje i sklepy', '#/near'),
+        quick('💾', 'Kopia danych', 'Zapisz i przywróć', '#/backup'),
         quick('🍓', 'Teraz w sezonie', 'Owoce i warzywa', '#/season')),
       triviaCard(),
       installCard(),
@@ -108,6 +113,7 @@
         quick('⭐', 'Moje produkty', 'Sprawdzone w sklepie', '#/products'),
         quick('🍓', 'Teraz w sezonie', 'Owoce i warzywa', '#/season'),
         quick('💡', 'Wiedza', 'Zasady i porady', '#/know')),
+      triviaCard(),
       h('button', { class: 'btn ghost block', onclick: function () { go('#/'); } }, '↩ Zmień dietę'),
       disclaimer());
   }
@@ -793,13 +799,81 @@
   WIW.shopNote = function (t) { return analyze(t, S.diet).bad.length ? { kind: 'no', text: '⛔ nie dla: ' + D().name } : null; };
   WIW.plain = WIW.plain || function (t) { return String(t).toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim(); };
 
+  /* ===== Zamienniki ===== */
+  function viewSwaps() {
+    put(h('h1', {}, 'Czym to zastąpić?'), h('p', { class: 'muted' }, 'Roślinne zamienniki. Proporcje są orientacyjne.'),
+      WIW.swaps.map(function (g) { return h('section', { class: 'kcard' }, h('h2', {}, g[0]), g[1].map(function (x) { return h('p', {}, h('b', {}, x[0] + ': '), x[1]); })); }));
+  }
+  /* ===== Czy to roślinne? ===== */
+  function viewHidden() {
+    var ICON = { no: '⛔', maybe: '⚠️', ok: '✅' }, out = h('div', {});
+    var inp = h('input', { class: 'inp', type: 'search', placeholder: 'np. żelatyna, E120, cukier', 'aria-label': 'Szukaj składnika' });
+    function draw() {
+      out.innerHTML = '';
+      var q = WIW.plain(inp.value), list = WIW.hidden.filter(function (x) { return !q || WIW.plain(x[0] + ' ' + x[2]).indexOf(q) >= 0; });
+      if (!list.length) { add(out, h('p', { class: 'muted' }, 'Nie mam tego na liście. Sprawdź skład w „Czy mogę?”.')); return; }
+      add(out, list.map(function (x) { return h('details', { class: 'canrow', open: q ? 'open' : null }, h('summary', {}, ICON[x[1]] + ' ' + x[0]), h('p', {}, x[2])); }));
+    }
+    inp.addEventListener('input', draw);
+    put(h('h1', {}, 'Czy to roślinne?'), h('p', { class: 'muted' }, 'Ukryte składniki. ⛔ nie dla wegan, ⚠️ trzeba sprawdzić, ✅ roślinne.'), inp, out);
+    draw();
+  }
+  /* ===== Karta dla kelnera ===== */
+  var cardLang = 'en';
+  function viewCard() {
+    var veg = S.diet === 'veg', c = WIW.cards.filter(function (x) { return x[0] === cardLang; })[0] || WIW.cards[1], pl = WIW.cards[0];
+    put(h('h1', {}, 'Karta dla kelnera'), h('p', { class: 'muted' }, 'Wersja: ' + (veg ? 'wegetariańska' : 'wegańska') + '. Wybierz język i pokaż ekran obsłudze.'),
+      h('div', { class: 'chips langs' }, WIW.cards.map(function (x) { return h('button', { class: 'chip' + (x[0] === c[0] ? ' on' : ''), onclick: function () { cardLang = x[0]; viewCard(); } }, x[1] + ' ' + x[2]); })),
+      h('section', { class: 'kcard waiter' }, h('p', { lang: c[0] }, c[veg ? 4 : 3])),
+      c[0] !== 'pl' ? h('p', { class: 'muted small' }, 'Po polsku: ' + pl[veg ? 4 : 3]) : null,
+      S.diet === 'raw' || S.diet === 'fruit' ? h('p', { class: 'muted small' }, 'Dla witarian i frutarian to karta wegańska. O surowość dania dopytaj osobno.') : null);
+  }
+  /* ===== W pobliżu ===== */
+  function viewNear() {
+    function map(ico, label, query) { return h('a', { class: 'btn block lnk scanbtn', href: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query), target: '_blank', rel: 'noopener' }, ico + ' ' + label); }
+    var v = S.diet === 'veg' ? 'wegetariańska' : 'wegańska';
+    put(h('h1', {}, 'W pobliżu'), h('p', { class: 'muted' }, 'Otworzą się Mapy Google. Włącz w telefonie lokalizację.'),
+      map('🍽️', 'Restauracje', 'restauracja ' + v), map('☕', 'Kawiarnie', 'kawiarnia ' + v), map('🛒', 'Sklepy', 'sklep ze zdrową żywnością'), map('🥕', 'Targi i warzywniaki', 'targ warzywny'),
+      h('a', { class: 'btn ghost lnk', href: '#/card' }, '📇 Karta dla kelnera'));
+  }
+
+  /* ===== Kopia danych ===== */
+  function viewBackup() {
+    var name = 'kuchnia-kopia-' + new Date().toISOString().slice(0, 10) + '.txt';
+    function file() { return new File([WIW.backup.make()], name, { type: 'text/plain' }); }
+    function download() {
+      var u = URL.createObjectURL(file()), l = h('a', { href: u, download: name });
+      document.body.appendChild(l); l.click(); l.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 1000);
+      toast('Zapisano w „Pobrane”');
+    }
+    var canSend = !!(navigator.canShare && window.File && navigator.canShare({ files: [new File(['x'], 'x.txt', { type: 'text/plain' })] }));
+    var pick = h('input', { class: 'inp', type: 'file', accept: '.txt,.json,text/plain,application/json' });
+    pick.addEventListener('change', function () {
+      var f = pick.files[0]; if (!f) return;
+      var r = new FileReader();
+      r.onload = function () {
+        var b = WIW.backup.read(r.result);
+        if (!b) { toast('To nie jest kopia z tej aplikacji'); pick.value = ''; return; }
+        if (!confirm('Przywrócić kopię z dnia ' + String(b.date).slice(0, 10) + '? Zastąpi to, co jest teraz w aplikacji.')) { pick.value = ''; return; }
+        try { WIW.backup.restore(b); } catch (e) { toast('Nie udało się zapisać'); return; }
+        location.hash = ''; location.reload();
+      };
+      r.readAsText(f);
+    });
+    put(h('h1', {}, 'Kopia moich danych'), h('p', { class: 'muted' }, 'Zapisane produkty, ulubione, własne przepisy, licznik, plan i zakupy są tylko w tym telefonie. Zrób kopię, żeby ich nie stracić.'),
+      h('section', { class: 'kcard' }, h('h2', {}, '1. Zrób kopię'),
+        h('button', { class: 'btn block', onclick: download }, '💾 Zapisz plik w telefonie'),
+        canSend ? h('button', { class: 'btn block', onclick: function () { navigator.share({ files: [file()], title: 'Kopia danych Kuchnia' }).catch(function () {}); } }, '📤 Wyślij (np. na e-mail lub dysk)') : null),
+      h('section', { class: 'kcard' }, h('h2', {}, '2. Przywróć z kopii'), h('p', {}, 'Na nowym telefonie wybierz zapisany plik:'), pick));
+  }
+
   /* ===== Router ===== */
-  var TAB = { '': 'home', home: 'home', plan: 'plan', fridge: 'recipes', add: 'recipes', recipes: 'recipes', recipe: 'recipes', counter: 'counter', shop: 'shop', check: 'check', products: 'check', health: 'check', plu: 'check', labels: 'check', signs: 'check', eggs: 'check', season: 'home', days: 'home', know: 'know' };
+  var TAB = { '': 'home', home: 'home', plan: 'plan', fridge: 'recipes', add: 'recipes', recipes: 'recipes', recipe: 'recipes', counter: 'counter', shop: 'shop', check: 'check', products: 'check', health: 'check', plu: 'check', labels: 'check', signs: 'check', eggs: 'check', season: 'home', days: 'home', swaps: 'know', hidden: 'know', card: 'know', near: 'home', backup: 'home', know: 'know' };
   function route() {
     var p = location.hash.replace(/^#\/?/, '').split('/');
     var v = p[0];
     Array.prototype.forEach.call(document.querySelectorAll('#tabs a'), function (a) { a.classList.toggle('on', a.getAttribute('data-t') === TAB[v]); });
-    ({ '': viewChoose, home: viewHome, recipes: viewRecipes, recipe: function () { viewRecipe(p[1]); }, plan: viewPlan, fridge: viewFridge, add: viewAdd, shop: viewShop, counter: viewCounter, check: viewCheck, know: viewKnow, products: viewProducts, health: viewHealth, plu: viewPlu, labels: viewLabels, signs: viewSigns, season: viewSeason, eggs: viewEggs, days: viewDays }[v] || viewChoose)();
+    ({ '': viewChoose, home: viewHome, recipes: viewRecipes, recipe: function () { viewRecipe(p[1]); }, plan: viewPlan, fridge: viewFridge, add: viewAdd, shop: viewShop, counter: viewCounter, check: viewCheck, know: viewKnow, products: viewProducts, health: viewHealth, plu: viewPlu, labels: viewLabels, signs: viewSigns, season: viewSeason, eggs: viewEggs, days: viewDays, swaps: viewSwaps, hidden: viewHidden, card: viewCard, near: viewNear, backup: viewBackup }[v] || viewChoose)();
   }
   var sw = document.getElementById('sw');
   Object.keys(WIW.diets).forEach(function (k) {

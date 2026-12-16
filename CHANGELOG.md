@@ -1,5 +1,8 @@
 # Historia zmian
 
+## v0.12.0
+- Zamienniki, „Czy to roślinne?”, karta dla kelnera (12 języków), w pobliżu, kopia danych.
+
 ## v0.11.0
 - Przeniesione z apki Aldony: karta „Dzisiaj”, kalendarz świąt, ciekawostki, sezon, „Czytam etykiety” (znaczki, kody PLU, jajka, zdrowie), ostrzeżenia GIS, skaner kodów i składu (ocena pod wybraną dietę), „Moje produkty”, rozbudowane zakupy i licznik.
 
