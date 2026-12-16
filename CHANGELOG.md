@@ -1,5 +1,8 @@
 # Historia zmian
 
+## v0.17.0
+- Ciekawostka dnia: wąski pasek zamiast dużej karteczki.
+
 ## v0.16.0
 - Ciekawostka dnia: nowy wygląd (żółta karteczka „Czy wiesz, że…”).
 

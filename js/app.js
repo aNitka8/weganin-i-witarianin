@@ -439,7 +439,7 @@
   function triviaCard() {
     var n = WIW.trivia.length, i = Math.floor(Date.now() / 864e5) % n, p = h('p', {}, WIW.trivia[i]);
     return h('section', { class: 'kcard trivia' }, h('h2', {}, 'Czy wiesz, że…'), p,
-      h('button', { class: 'btn ghost', onclick: function () { i = (i + 1) % n; p.textContent = WIW.trivia[i]; } }, 'Następna ›'));
+      h('button', { class: 'btn ghost', 'aria-label': 'Następna ciekawostka', onclick: function () { i = (i + 1) % n; p.textContent = WIW.trivia[i]; } }, '›'));
   }
   function alertBanner() {
     var f = WIW.alerts.fresh(); if (!f.length) return null;
