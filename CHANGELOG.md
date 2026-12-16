@@ -1,5 +1,8 @@
 # Historia zmian
 
+## v0.11.0
+- Przeniesione z apki Aldony: karta „Dzisiaj”, kalendarz świąt, ciekawostki, sezon, „Czytam etykiety” (znaczki, kody PLU, jajka, zdrowie), ostrzeżenia GIS, skaner kodów i składu (ocena pod wybraną dietę), „Moje produkty”, rozbudowane zakupy i licznik.
+
 ## v0.0 – start projektu
 - Utworzony folder i repozytorium.
 

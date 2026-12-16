@@ -1,0 +1,170 @@
+/* Dodatki przeniesione z apki Bezglutenowa Aldona */
+.verdict.warn { background: #fff1c2; color: #5c4300; border-radius: 14px; padding: .8rem 1rem; font-weight: 800; }
+/* licznik */
+.daynav { display: flex; align-items: center; justify-content: space-between; gap: .5rem; text-align: center; }
+.daynav b { flex: 1; text-transform: capitalize; }
+.bar { margin: .55rem 0; }
+.blabel { display: flex; justify-content: space-between; gap: .5rem; font-size: .9rem; }
+.track { height: 10px; border-radius: 6px; background: var(--surface2); overflow: hidden; margin-top: 3px; }
+.track i { display: block; height: 100%; background: var(--primary); border-radius: 6px; }
+.bar.over .track i { background: #d9651b; }
+.kcard .inp, .kcard .btn.block { width: 100%; box-sizing: border-box; margin-top: .4rem; }
+.goal { display: block; font-size: .85rem; margin-top: .5rem; }
+summary { cursor: pointer; font-weight: 800; }
+
+/* v0.6.0: czytanie składu aparatem */
+.scanbtn { font-size: 1.15rem; padding: 1rem; }
+.scan { position: fixed; inset: 0; z-index: 100; background: #000; color: #fff; }
+.scan video { width: 100%; height: 100%; object-fit: cover; }
+.scan-frame { position: absolute; left: 5%; right: 5%; top: 14%; height: 38%; border: 3px solid #f2b705; border-radius: 14px; box-shadow: 0 0 0 100vmax rgba(0,0,0,.45); }
+.scan-top { position: absolute; top: 0; left: 0; right: 0; padding: .9rem; text-align: center; font-weight: 800; text-shadow: 0 1px 4px #000; }
+.scan-panel { position: absolute; left: 0; right: 0; bottom: 0; max-height: 44%; overflow: auto; padding: .8rem .8rem calc(.8rem + env(safe-area-inset-bottom)); background: rgba(10,30,33,.92); }
+.scan-verdict { border-radius: 14px; padding: .7rem; text-align: center; font-weight: 800; font-size: 1.15rem; }
+.scan-verdict.wait { background: #33474a; }
+.scan-verdict.no { background: #b3361f; font-size: 1.5rem; }
+.scan-verdict.warn { background: #fff1c2; color: #5c4300; }
+.scan-verdict.ok { background: #1d7a44; }
+.scan-found p { margin: .4rem 0; font-size: .9rem; }
+.scan-found .f-bad { font-size: 1.05rem; font-weight: 700; }
+.scan .row { justify-content: center; margin-top: .5rem; }
+.scan .btn.ghost { color: #fff; border-color: rgba(255,255,255,.5); background: transparent; }
+
+/* v0.7.0: kod kreskowy */
+.scan-frame.bars { height: 22%; top: 14%; }
+.scan-panel .addrow .inp { flex: 1; min-width: 0; color: #000; background: #fff; }
+.scan-found .f-text { font-size: .75rem; opacity: .85; }
+.scan-panel { max-height: 54%; }
+.scan-panel { max-height: 60%; }
+.scan-panel .row { display: flex; flex-direction: row; flex-wrap: wrap; gap: 6px; position: sticky; bottom: 0; background: inherit; }
+.scan-panel .row .btn { flex: 1; width: auto; margin: 0; padding: 8px 6px; font-size: .8rem; }
+
+/* v0.8.0: wybór języka karty */
+.chips.langs { flex-wrap: wrap; overflow: visible; }
+
+/* v0.9.0: duży przycisk i przełącznik skanerów */
+.bigcheck { display: flex; align-items: center; justify-content: center; gap: .9rem; width: 100%; box-sizing: border-box; margin: .4rem 0 1rem; padding: 1.1rem; border: 3px solid #f2b705; border-radius: 20px; background: #1c6f7a; color: #fff; font: inherit; cursor: pointer; box-shadow: var(--shadow); text-align: left; }
+.bigcheck .bi { font-size: 2.4rem; }
+.bigcheck b { display: block; font-size: 1.45rem; text-transform: uppercase; }
+.bigcheck small { display: block; font-size: 1.05rem; color: #fff; }
+.scan-switch { display: flex; gap: 6px; margin-bottom: 8px; }
+.scan-switch button { flex: 1; font: inherit; font-weight: 800; font-size: .9rem; padding: 10px 4px; border-radius: 12px; border: 2px solid #f2b705; background: transparent; color: #fff; }
+.scan-switch button.on { background: #f2b705; color: #14261b; }
+
+/* v0.10.0: moje produkty */
+.scan-mine { border-bottom: 1px solid rgba(255,255,255,.25); margin-bottom: 8px; padding-bottom: 8px; }
+.scan-mine .inp { width: 100%; box-sizing: border-box; color: #000; background: #fff; }
+.scan-save { display: flex; gap: 6px; }
+.scan-save .btn { flex: 1; margin: 6px 0 0; }
+.scan-save .btn.on { background: #f2b705; color: #14261b; }
+.scan-panel .row { background: #10262a; }
+
+/* v0.13.0: kolorowe kafelki zamiast brakujących zdjęć */
+.rico.tint { width: 64px; height: 64px; border-radius: 14px; font-size: 2.2rem; }
+.tint { background: linear-gradient(135deg, #ffe3a3, #f2b705); }
+.tint.t1 { background: linear-gradient(135deg, #ffd0b5, #ee8a5b); }
+.tint.t2 { background: linear-gradient(135deg, #ffc2b8, #e06055); }
+.tint.t3 { background: linear-gradient(135deg, #f0dcb8, #c99a5b); }
+.tint.t4 { background: linear-gradient(135deg, #f6c9e0, #c96a9b); }
+.tint.t5 { background: linear-gradient(135deg, #cdebb8, #6fae5a); }
+.noph { height: 150px; border-radius: 18px; display: grid; place-items: center; margin: .3rem 0 .8rem; box-shadow: var(--shadow); }
+.noph span { font-size: 4.5rem; width: 118px; height: 118px; border-radius: 50%; background: #fff; display: grid; place-items: center; }
+
+/* v0.16.0: lista „Czy mogę jeść?” */
+.cancat summary { padding: .5rem 0; font-size: 1.05rem; }
+.cancat h3 { margin: .6rem 0 .2rem; font-size: .95rem; }
+.canrow { border-bottom: 1px solid var(--line); }
+.canrow summary { font-weight: 600; padding: .45rem 0; list-style: none; }
+.canrow p { margin: 0 0 .5rem 1.6rem; font-size: .9rem; color: var(--muted); }
+
+/* v0.17.0: zamiast mąki */
+.calc { list-style: none; padding: 0; margin: .6rem 0; }
+.calc li { padding: .5rem .8rem; margin-bottom: .3rem; border-radius: 12px; background: var(--surface2); }
+.calc b { font-size: 1.25rem; }
+.canrow summary::after { content: "▾"; float: right; color: var(--muted); }
+.canrow[open] summary::after { content: "▴"; }
+
+.fact { font-size: 1.15rem; font-weight: 600; line-height: 1.5; }
+
+/* v0.21.0: zakupy */
+.shead { margin: .9rem 0 .4rem; font-size: 1rem; }
+.shop .snote { display: block; font-size: .75rem; font-weight: 700; }
+.shop .snote.no { color: #b3341c; }
+.shop .snote.warn { color: #8a6100; }
+html[data-mode="dark"] .shop .snote.no { color: #ff9b85; }
+html[data-mode="dark"] .shop .snote.warn { color: #f2c94c; }
+.sprog { margin: .6rem 0; }
+.sprog progress { display: block; width: 100%; height: 12px; margin-top: .3rem; accent-color: var(--primary); }
+.cancat h3 + .chips { padding-top: .2rem; }
+
+/* v0.22.0: mikrofon */
+.btn.mic { font-size: 1.4rem; padding: .5rem .8rem; flex: none; background: #f2b705; }
+.btn.mic.on { background: #b3341c; animation: micpulse 1s infinite alternate; }
+@keyframes micpulse { to { box-shadow: 0 0 0 7px rgba(179,52,28,.3); } }
+.addrow .inp { min-width: 0; }
+
+/* v0.24.0: woda i tydzień */
+.glasses { display: flex; flex-wrap: wrap; gap: 4px; }
+.glass { font-size: 1.6rem; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); filter: grayscale(1); opacity: .35; cursor: pointer; padding: 0; }
+.glass.on { filter: none; opacity: 1; background: #d5f1ee; border-color: #1c6f7a; }
+.week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: .4rem; }
+.wcol { display: flex; flex-direction: column; align-items: center; gap: 3px; border: 0; background: transparent; color: var(--text); font: inherit; padding: 0; cursor: pointer; min-width: 0; }
+.wval { font-size: .7rem; min-height: 1.1em; font-variant-numeric: tabular-nums; }
+.wplot { position: relative; width: 100%; height: 110px; display: flex; align-items: flex-end; justify-content: center; border-bottom: 1px solid var(--line); }
+.wplot i { width: 62%; max-width: 24px; background: #1c6f7a; border-radius: 4px 4px 0 0; }
+html[data-mode="dark"] .wplot i { background: #3f9ba6; }
+.wplot u { position: absolute; left: -2px; right: -2px; border-top: 2px dashed var(--muted); text-decoration: none; }
+.wday { font-size: .75rem; color: var(--muted); }
+.kcard .goal .inp { width: 100%; box-sizing: border-box; margin-top: .2rem; }
+.scan-mine p { margin: .3rem 0; }
+.scan-mine .btn.block { margin: .3rem 0 0; }
+
+/* v0.25.0: zdrowie */
+.health { border-radius: 14px; border: 2px solid; padding: .5rem .8rem; margin: .5rem 0; font-size: .9rem; }
+.health summary { font-weight: 800; }
+.health.no { border-color: #d9482b; }
+.health.warn { border-color: #f2b705; }
+.health.ok { border-color: #2f9e5b; }
+.health.wait { border-color: var(--line); }
+.health .small { font-size: .75rem; opacity: .85; }
+
+/* v0.26.0: ostrzeżenia */
+.alertbar { display: flex; flex-direction: column; gap: .15rem; text-decoration: none; color: #fff; background: #b3361f; border-radius: 14px; padding: .7rem .9rem; margin: .6rem 0; }
+.alertbar span { font-size: .85rem; }
+.alertbar small { font-weight: 800; align-self: flex-end; color: #fff; font-size: .85rem; }
+.alert { display: flex; flex-direction: column; text-decoration: none; color: inherit; border-left: 4px solid var(--line); padding: .35rem .6rem; margin: .5rem 0; font-size: .9rem; }
+.alert.new { border-left-color: #d9482b; }
+.alert.new small { color: #d9482b; font-weight: 800; }
+
+/* v0.27.0: kody z naklejek */
+.pluinp { font-size: 1.8rem; text-align: center; font-weight: 800; letter-spacing: .1em; }
+.plures { display: flex; flex-direction: column; border: 2px solid var(--line); border-radius: 14px; padding: .7rem .9rem; margin: .6rem 0; }
+.plures b { font-size: 1.4rem; }
+.plures p { margin: .4rem 0 0; font-size: .9rem; }
+.plures.ok { border-color: #2f9e5b; }
+.plures.warn { border-color: #f2b705; }
+
+/* v0.28.0: sezon i ciekawostki */
+.seasonlist { display: flex; flex-wrap: wrap; gap: .4rem; }
+.seasonlist span { border: 1.5px solid var(--line); border-radius: 999px; padding: .25rem .7rem; font-size: .9rem; }
+.trivia p { font-size: 1rem; }
+
+/* v0.30.0: moje produkty */
+.prod { border-left: 6px solid #2f9e5b; }
+.prod.no { border-left-color: #d9482b; }
+.prod summary small { display: block; font-weight: 400; }
+.prod label { display: block; font-size: .8rem; font-weight: 700; margin-top: .4rem; }
+.prod textarea { width: 100%; box-sizing: border-box; font: inherit; }
+.prodbtns, .prodchips { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0; }
+.prodbtns .btn, .prodchips .btn { flex: 1 1 auto; padding: .5rem .7rem; font-size: .85rem; }
+.prodchips .on { background: #1c6f7a; color: #fff; }
+
+/* v0.31.0: dzisiaj */
+.today { display: flex; flex-direction: column; gap: .2rem; background: var(--surface); border: 2px solid #1c6f7a; border-radius: 16px; padding: .6rem .9rem; margin: .4rem 0; font-size: .9rem; }
+.today p { margin: .15rem 0; }
+.today small { display: block; opacity: .75; }
+.today small::first-letter { text-transform: uppercase; }
+.today .holiday { font-size: 1.1rem; }
+.today .proverb { font-style: italic; }
+.today a { align-self: flex-end; font-size: .8rem; font-weight: 700; color: inherit; }
+.dayrow { display: flex; gap: .5rem; }
+.dayrow .inp { flex: 1; }

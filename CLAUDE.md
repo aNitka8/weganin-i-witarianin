@@ -14,3 +14,8 @@ Właścicielka: Anita (nietechniczna, po polsku, prosto). Rób sama, nie każ je
 
 ## Licznik
 - `js/foods.js`: produkty (na 100 g) i gramy składników przepisów (`WIW.grams`). Nowy przepis wymaga wpisu. `WIW.nutri` i `WIW.macro` nie są już wyświetlane.
+
+## Moduły wspólne z apką Aldony
+- `js/{days,today,labels,plu,health,alerts,tracker,voice,shop,products,scan,barcode}.js`, `css/extra.css`. Poprawkę w jednej apce rozważ też w drugiej.
+- Obie apki mają ten sam adres (anitka8.github.io): klucze localStorage i nazwy cache MUSZĄ być różne (`wiw-` / `bga-`).
+- `gis.json` zapisuje bot (`.github/workflows/gis.yml`): przed pushem `git pull --rebase`.
