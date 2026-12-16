@@ -1,5 +1,8 @@
 # Historia zmian
 
+## v0.23.0
+- „Dobrze wiedzieć”: informacja, że treści pochodzą z internetu i nie sprawdzał ich lekarz.
+
 ## v0.22.0
 - Dla cukrzyków (poradnik, WW przy przepisach), indeks glikemiczny, przechowywanie jedzenia.
 
