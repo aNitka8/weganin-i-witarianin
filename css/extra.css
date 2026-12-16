@@ -235,7 +235,7 @@ html[data-mode="dark"] .dish summary { color: #7fd0da; }
 .gi.high { border-left: 5px solid #c0392b; }
 
 /* „Dobrze wiedzieć” zwinięte, otwiera się po dotknięciu */
-details.disc { padding: .45rem .8rem; }
+.disc summary { margin-top: .4rem; }
 .disc summary { list-style: none; cursor: pointer; font-weight: 800; text-align: center; }
 .disc summary::-webkit-details-marker { display: none; }
 .disc summary::after { content: ' ▾'; }

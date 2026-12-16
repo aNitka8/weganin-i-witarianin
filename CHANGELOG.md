@@ -1,5 +1,8 @@
 # Historia zmian
 
+## v0.25.0
+- „Dobrze wiedzieć”: pierwsza część widoczna (dopisany „znachor” przy cukrzycy), źródła pod „Skąd te informacje?”.
+
 ## v0.24.0
 - „Dobrze wiedzieć” zwinięte, rozwija się po dotknięciu.
 
