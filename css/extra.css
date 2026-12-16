@@ -210,3 +210,4 @@ html[data-mode="dark"] .trivia h2 { color: #f2c94c; }
 .needs td { padding: .35rem 0; border-bottom: 1px solid var(--line); }
 .needs td:last-child { text-align: right; font-weight: 700; }
 .needs a { color: inherit; }
+.quick.four .qtile { width: calc((100% - .9rem) / 4); }
