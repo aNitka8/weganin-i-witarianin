@@ -242,7 +242,7 @@ html[data-mode="dark"] .dish summary { color: #7fd0da; }
 .disc[open] summary::after { content: ' ▴'; }
 
 /* serduszko przy haśle */
-.tagline .smak { flex: none; width: 2em; height: 2.25em; vertical-align: -.45em; filter: drop-shadow(0 3px 6px rgba(239,93,111,.35)); animation: oddech 3s ease-in-out infinite; }
+.tagline .smak { flex: none; width: 1.25em; height: 1.4em; vertical-align: -.2em; filter: drop-shadow(0 3px 6px rgba(239,93,111,.35)); animation: oddech 3s ease-in-out infinite; }
 @keyframes oddech { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.09); } }
 @media (prefers-reduced-motion: reduce) { .tagline .smak { animation: none; } }
 

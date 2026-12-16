@@ -1,5 +1,8 @@
 # Historia zmian
 
+## v0.27.5
+- Mniejsza poziomeczka przy haśle.
+
 ## v0.27.4
 - Nowa, ładniejsza poziomeczka w kształcie serca przy haśle.
 
