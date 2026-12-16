@@ -1,5 +1,8 @@
 # Historia zmian
 
+## v0.27.4
+- Nowa, ładniejsza poziomeczka w kształcie serca przy haśle.
+
 ## v0.27.3
 - Ikonka: serduszko z poziomki bez listka przy łodyżce.
 
