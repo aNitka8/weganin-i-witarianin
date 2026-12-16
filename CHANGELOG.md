@@ -1,5 +1,8 @@
 # Historia zmian
 
+## v0.27.3
+- Ikonka: serduszko z poziomki bez listka przy łodyżce.
+
 ## v0.27.2
 - Listek przy łodyżce poziomki.
 
