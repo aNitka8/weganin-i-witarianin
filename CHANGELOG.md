@@ -1,5 +1,8 @@
 # Historia zmian
 
+## v0.21.0
+- Przepisy: widoczna tabela „Ile daje jedna porcja” (% dziennego zapotrzebowania, kobieta / mężczyzna) zamiast zwiniętej listy witamin.
+
 ## v0.20.1
 - Cztery ikonki wiedzy w jednym rzędzie.
 

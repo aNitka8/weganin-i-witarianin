@@ -118,7 +118,31 @@
       return h('a', { class: 'qtile', href: '#/' + t[2] }, h('span', { class: 'qi' }, t[0]), h('b', {}, t[1]));
     }));
   }
+  /* ===== Co daje jedna porcja dania ===== */
+  function dish(pp) {
+    var box = h('section', { class: 'kcard dish' }), open = false;
+    function draw() {
+      var col = sex === 'k' ? 2 : 3, kcal = sex === 'k' ? 2000 : 2500;
+      var rows = NEEDS.filter(function (n) { return n[4] !== null; }).map(function (n) {
+        var v = pp[n[4]], daily = typeof n[col] === 'number' ? n[col] : (sex === 'k' ? 54 : 68);
+        return { name: n[0], unit: n[1], v: v, daily: daily, pct: Math.round(v / daily * 100) };
+      }).sort(function (a, b) { return b.pct - a.pct; });
+      function line(r) {
+        return h('li', {}, h('b', {}, r.name), h('span', {}, num(r.v) + ' z ' + num(r.daily) + ' ' + r.unit), h('em', {}, r.pct + '%'),
+          h('i', {}, h('u', { style: 'width:' + Math.min(100, r.pct) + '%' })));
+      }
+      var more = h('details', { open: open ? 'open' : null }, h('summary', {}, 'Pokaż wszystkie witaminy i minerały'), h('ul', {}, rows.slice(6).map(line)),
+        h('p', { class: 'small' }, 'Sód (z soli): ' + num(pp[22]) + ' mg, najlepiej poniżej 2000 mg dziennie. Cukry: ' + num(pp[4]) + ' g.'));
+      more.addEventListener('toggle', function () { open = more.open; });
+      box.innerHTML = '';
+      add(box, [h('h2', {}, '📊 Ile daje jedna porcja'), h('p', { class: 'muted small' }, 'Procent dziennego zapotrzebowania. Energia: ' + Math.round(pp[0]) + ' kcal z ok. ' + kcal + ' (' + Math.round(pp[0] / kcal * 100) + '%).'),
+        sexChips(draw), h('ul', {}, rows.slice(0, 6).map(line)), more,
+        h('p', { class: 'muted small' }, 'Szacunek na podstawie składników, bez strat przy gotowaniu. Normy: NIZP PZH 2024, dorośli; białko liczone dla wagi ' + (sex === 'k' ? 60 : 75) + ' kg.')]);
+    }
+    draw();
+    return box;
+  }
   /* numer składnika w rankingu dla nazwy z listy niedoborów */
   function rankOf(name) { var n = NEEDS.filter(function (x) { return x[0] === name; })[0]; return n && n[4] !== null && RANK.indexOf(n[4]) >= 0 ? n[4] : null; }
-  WIW.nutri = { top: top, daily: daily, duos: duos, cooking: cooking, tiles: tiles, rankOf: rankOf };
+  WIW.nutri = { top: top, daily: daily, duos: duos, cooking: cooking, tiles: tiles, rankOf: rankOf, dish: dish };
 })();

@@ -243,7 +243,7 @@
         h('div', { class: 'stepper' }, h('button', { 'aria-label': 'Mniej porcji', onclick: function () { portions[id] = Math.max(1, n - 1); viewRecipe(id); } }, '−'), h('span', {}, n + (n === 1 ? ' porcja' : (n < 5 ? ' porcje' : ' porcji'))), h('button', { 'aria-label': 'Więcej porcji', onclick: function () { portions[id] = Math.min(24, n + 1); viewRecipe(id); } }, '+')),
         pp ? h('span', { class: 'nutri' }, '≈ ' + Math.round(pp[0]) + ' kcal / porcja') : null),
       pp ? h('div', { class: 'macro' }, [1, 2, 4, 3].map(function (i) { return h('div', {}, h('b', {}, fnum(pp[i]) + ' g'), h('small', {}, WIW.nutrients[i][0])); })) : null,
-      pp ? h('details', { class: 'vit' }, h('summary', {}, '🔬 Witaminy i minerały (na porcję)'), WIW.groups.map(function (gr) { return [h('h4', {}, gr[0]), h('ul', {}, gr[1].map(function (i) { var x = WIW.nutrients[i]; return h('li', {}, x[0] + ': ' + fnum(pp[i]) + ' ' + x[1] + (x[2] ? ' (' + Math.round(pp[i] / x[2] * 100) + '% dnia)' : '')); }))]; }), h('small', {}, WIW.microNote)) : null,
+      pp ? WIW.nutri.dish(pp) : null,
       pp ? h('button', { class: 'btn block', onclick: function () { addLog(r.title + ' (1 porcja)', pp); toast('Dodano do licznika na dziś'); } }, '🍽️ Zjadłam 1 porcję – dodaj do licznika') : null,
       al.length ? h('p', { class: 'alerg' }, '⚠️ Może zawierać: ' + al.join(', ')) : null,
       vitsOf(r).length ? h('p', { class: 'vit' }, h('b', {}, '🔬 Bogate źródło (orientacyjnie): '), vitsOf(r).join(', '), h('small', {}, ' · wartości szacunkowe, sprawdzaj samodzielnie')) : null,
