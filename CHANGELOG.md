@@ -1,5 +1,8 @@
 # Historia zmian
 
+## v0.24.0
+- „Dobrze wiedzieć” zwinięte, rozwija się po dotknięciu.
+
 ## v0.23.1
 - „Dobrze wiedzieć”: nazwane źródła (NIZP PZH, GIS).
 
