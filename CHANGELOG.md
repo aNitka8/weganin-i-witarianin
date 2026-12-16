@@ -1,5 +1,8 @@
 # Historia zmian
 
+## v0.27.1
+- Poziomka bez bocznych listków, z dłuższym ogonkiem.
+
 ## v0.27.0
 - Hasło mniejsze, turkusowo-zielone; ikonka: poziomka w kształcie serca.
 
