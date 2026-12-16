@@ -221,3 +221,15 @@ html[data-mode="dark"] .trivia h2 { color: #f2c94c; }
 .dish li u { display: block; height: 100%; border-radius: 9px; background: #1c6f7a; }
 .dish summary { cursor: pointer; font-weight: 700; padding: .4rem 0; color: #1c6f7a; }
 html[data-mode="dark"] .dish summary { color: #7fd0da; }
+
+/* cukrzyca, indeks glikemiczny */
+.wwline { background: rgba(28,111,122,.1); border-radius: 10px; padding: .45rem .7rem; font-size: .88rem; }
+.wwline a, .diablink { color: inherit; font-weight: 700; }
+.diablink { display: block; text-align: center; font-size: .85rem; margin: .5rem 0; }
+.kcard.alarm { border: 2px solid #c0392b; }
+.alarm ol { padding-left: 1.2rem; }
+.gi ul { list-style: none; margin: 0; padding: 0; }
+.gi li { display: flex; justify-content: space-between; gap: .6rem; padding: .3rem 0; border-bottom: 1px solid var(--line); font-size: .9rem; }
+.gi.low { border-left: 5px solid #2e8b57; }
+.gi.mid { border-left: 5px solid #e0a800; }
+.gi.high { border-left: 5px solid #c0392b; }

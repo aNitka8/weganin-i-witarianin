@@ -88,6 +88,7 @@
       h('div', { class: 'choices' }, choice('vegan'), choice('raw'), choice('veg'), choice('fruit')),
       gfSwitch(),
       h('button', { class: 'btn block scanbtn', onclick: scanCode }, '🔍 Sprawdź produkt w sklepie'),
+      h('a', { class: 'diablink', href: '#/diab' }, '🩸 Mam cukrzycę: informacje dla mnie →'),
       h('div', { class: 'quick' },
         quick('🧮', 'Licznik', 'Kalorie, woda, witaminy', '#/counter'),
         quick('⭐', 'Moje produkty', 'Mój notes zakupowy', '#/products'),
@@ -243,7 +244,7 @@
         h('div', { class: 'stepper' }, h('button', { 'aria-label': 'Mniej porcji', onclick: function () { portions[id] = Math.max(1, n - 1); viewRecipe(id); } }, '−'), h('span', {}, n + (n === 1 ? ' porcja' : (n < 5 ? ' porcje' : ' porcji'))), h('button', { 'aria-label': 'Więcej porcji', onclick: function () { portions[id] = Math.min(24, n + 1); viewRecipe(id); } }, '+')),
         pp ? h('span', { class: 'nutri' }, '≈ ' + Math.round(pp[0]) + ' kcal / porcja') : null),
       pp ? h('div', { class: 'macro' }, [1, 2, 4, 3].map(function (i) { return h('div', {}, h('b', {}, fnum(pp[i]) + ' g'), h('small', {}, WIW.nutrients[i][0])); })) : null,
-      pp ? WIW.nutri.dish(pp) : null,
+      pp ? WIW.nutri.dish(pp, r) : null,
       pp ? h('button', { class: 'btn block', onclick: function () { addLog(r.title + ' (1 porcja)', pp); toast('Dodano do licznika na dziś'); } }, '🍽️ Zjadłam 1 porcję – dodaj do licznika') : null,
       al.length ? h('p', { class: 'alerg' }, '⚠️ Może zawierać: ' + al.join(', ')) : null,
       vitsOf(r).length ? h('p', { class: 'vit' }, h('b', {}, '🔬 Bogate źródło (orientacyjnie): '), vitsOf(r).join(', '), h('small', {}, ' · wartości szacunkowe, sprawdzaj samodzielnie')) : null,
@@ -936,12 +937,12 @@
   }
 
   /* ===== Router ===== */
-  var TAB = { '': 'home', home: 'home', plan: 'plan', fridge: 'recipes', add: 'recipes', recipes: 'recipes', recipe: 'recipes', counter: 'counter', shop: 'shop', check: 'check', products: 'check', health: 'check', plu: 'check', labels: 'check', signs: 'check', eggs: 'check', season: 'home', days: 'home', swaps: 'know', hidden: 'know', card: 'know', near: 'home', backup: 'home', gluten: 'know', know: 'know', top: 'know', daily: 'know', duos: 'know', cooking: 'know' };
+  var TAB = { '': 'home', home: 'home', plan: 'plan', fridge: 'recipes', add: 'recipes', recipes: 'recipes', recipe: 'recipes', counter: 'counter', shop: 'shop', check: 'check', products: 'check', health: 'check', plu: 'check', labels: 'check', signs: 'check', eggs: 'check', season: 'home', days: 'home', swaps: 'know', hidden: 'know', card: 'know', near: 'home', backup: 'home', gluten: 'know', know: 'know', top: 'know', daily: 'know', duos: 'know', cooking: 'know', diab: 'know', gi: 'know', store: 'know' };
   function route() {
     var p = location.hash.replace(/^#\/?/, '').split('/');
     var v = p[0];
     Array.prototype.forEach.call(document.querySelectorAll('#tabs a'), function (a) { a.classList.toggle('on', a.getAttribute('data-t') === TAB[v]); });
-    ({ '': viewChoose, home: viewHome, recipes: viewRecipes, recipe: function () { viewRecipe(p[1]); }, plan: viewPlan, fridge: viewFridge, add: viewAdd, shop: viewShop, counter: viewCounter, check: viewCheck, know: viewKnow, products: viewProducts, health: viewHealth, plu: viewPlu, labels: viewLabels, signs: viewSigns, season: viewSeason, eggs: viewEggs, days: viewDays, swaps: viewSwaps, hidden: viewHidden, card: viewCard, near: viewNear, backup: viewBackup, gluten: viewGluten, top: function () { WIW.nutri.top(p[1]); }, daily: WIW.nutri.daily, duos: WIW.nutri.duos, cooking: WIW.nutri.cooking }[v] || viewChoose)();
+    ({ '': viewChoose, home: viewHome, recipes: viewRecipes, recipe: function () { viewRecipe(p[1]); }, plan: viewPlan, fridge: viewFridge, add: viewAdd, shop: viewShop, counter: viewCounter, check: viewCheck, know: viewKnow, products: viewProducts, health: viewHealth, plu: viewPlu, labels: viewLabels, signs: viewSigns, season: viewSeason, eggs: viewEggs, days: viewDays, swaps: viewSwaps, hidden: viewHidden, card: viewCard, near: viewNear, backup: viewBackup, gluten: viewGluten, top: function () { WIW.nutri.top(p[1]); }, daily: WIW.nutri.daily, duos: WIW.nutri.duos, cooking: WIW.nutri.cooking, diab: WIW.care.diab, gi: WIW.care.gi, store: WIW.care.store }[v] || viewChoose)();
   }
   var sw = document.getElementById('sw');
   Object.keys(WIW.diets).forEach(function (k) {

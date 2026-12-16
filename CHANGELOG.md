@@ -1,5 +1,8 @@
 # Historia zmian
 
+## v0.22.0
+- Dla cukrzyków (poradnik, WW przy przepisach), indeks glikemiczny, przechowywanie jedzenia.
+
 ## v0.21.0
 - Przepisy: widoczna tabela „Ile daje jedna porcja” (% dziennego zapotrzebowania, kobieta / mężczyzna) zamiast zwiniętej listy witamin.
 

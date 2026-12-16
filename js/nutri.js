@@ -114,12 +114,12 @@
   function duos() { put(h('h1', {}, 'Duety w jedzeniu'), DUOS.map(function (g) { return h('section', { class: 'kcard' }, h('h2', {}, g[0]), g[1].map(row)); })); }
   function cooking() { put(h('h1', {}, 'Jak nie tracić witamin'), h('section', { class: 'kcard' }, COOK.map(row))); }
   function tiles() {
-    return h('div', { class: 'quick four' }, [['🏆', 'Gdzie najwięcej?', 'top'], ['📏', 'Ile dziennie?', 'daily'], ['🤝', 'Duety', 'duos'], ['🍳', 'Gotowanie', 'cooking']].map(function (t) {
+    return h('div', { class: 'quick four' }, [['🏆', 'Gdzie najwięcej?', 'top'], ['📏', 'Ile dziennie?', 'daily'], ['🤝', 'Duety', 'duos'], ['🍳', 'Gotowanie', 'cooking'], ['🩸', 'Cukrzyca', 'diab'], ['📈', 'Indeks glikemiczny', 'gi'], ['🧊', 'Przechowywanie', 'store']].map(function (t) {
       return h('a', { class: 'qtile', href: '#/' + t[2] }, h('span', { class: 'qi' }, t[0]), h('b', {}, t[1]));
     }));
   }
   /* ===== Co daje jedna porcja dania ===== */
-  function dish(pp) {
+  function dish(pp, recipe) {
     var box = h('section', { class: 'kcard dish' }), open = false;
     function draw() {
       var col = sex === 'k' ? 2 : 3, kcal = sex === 'k' ? 2000 : 2500;
@@ -136,7 +136,7 @@
       more.addEventListener('toggle', function () { open = more.open; });
       box.innerHTML = '';
       add(box, [h('h2', {}, '📊 Ile daje jedna porcja'), h('p', { class: 'muted small' }, 'Procent dziennego zapotrzebowania. Energia: ' + Math.round(pp[0]) + ' kcal z ok. ' + kcal + ' (' + Math.round(pp[0] / kcal * 100) + '%).'),
-        sexChips(draw), h('ul', {}, rows.slice(0, 6).map(line)), more,
+        WIW.care.dishNote(pp, recipe), sexChips(draw), h('ul', {}, rows.slice(0, 6).map(line)), more,
         h('p', { class: 'muted small' }, 'Szacunek na podstawie składników, bez strat przy gotowaniu. Normy: NIZP PZH 2024, dorośli; białko liczone dla wagi ' + (sex === 'k' ? 60 : 75) + ' kg.')]);
     }
     draw();
