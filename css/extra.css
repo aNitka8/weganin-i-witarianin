@@ -191,3 +191,12 @@ html[data-mode="dark"] .wplot i { background: #3f9ba6; }
 .qtile:active .qi { transform: scale(.92); }
 .qtile b { font-size: .72rem; line-height: 1.2; font-weight: 700; }
 .qtile small { display: none; }
+
+/* ciekawostka jako ciepła karteczka */
+.kcard.trivia { position: relative; margin: 2.4rem 0 1rem; padding: 2rem 1.2rem 1rem; text-align: center; border: 0; border-radius: 26px; background: linear-gradient(160deg, #fff6d6, #ffe9b8); color: #3d2f06; box-shadow: 0 6px 18px rgba(180,130,0,.18); }
+.trivia::before { content: '💡'; position: absolute; top: -1.6rem; left: 50%; transform: translateX(-50%); display: grid; place-items: center; width: 3.2rem; height: 3.2rem; border-radius: 50%; font-size: 1.6rem; background: #fff; box-shadow: 0 3px 10px rgba(180,130,0,.28); }
+.trivia h2 { margin: 0 0 .35rem; font-size: 1.15rem; color: #1c6f7a; }
+.trivia p { margin: .2rem 0 .8rem; font-size: 1rem; line-height: 1.5; }
+.trivia .btn.ghost { background: #fff; color: #1c6f7a; border-radius: 999px; padding: .4rem 1.1rem; font-size: .85rem; box-shadow: 0 2px 6px rgba(180,130,0,.2); }
+html[data-mode="dark"] .kcard.trivia { background: linear-gradient(160deg, #3a3114, #2c2610); color: #f6ecca; }
+html[data-mode="dark"] .trivia h2 { color: #f2c94c; }

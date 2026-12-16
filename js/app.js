@@ -438,7 +438,7 @@
   }
   function triviaCard() {
     var n = WIW.trivia.length, i = Math.floor(Date.now() / 864e5) % n, p = h('p', {}, WIW.trivia[i]);
-    return h('section', { class: 'kcard trivia' }, h('h2', {}, '💡 Ciekawostka dnia'), p,
+    return h('section', { class: 'kcard trivia' }, h('h2', {}, 'Czy wiesz, że…'), p,
       h('button', { class: 'btn ghost', onclick: function () { i = (i + 1) % n; p.textContent = WIW.trivia[i]; } }, 'Następna ›'));
   }
   function alertBanner() {

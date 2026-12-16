@@ -1,5 +1,8 @@
 # Historia zmian
 
+## v0.16.0
+- Ciekawostka dnia: nowy wygląd (żółta karteczka „Czy wiesz, że…”).
+
 ## v0.15.0
 - Kafelki: małe okrągłe ikonki z podpisem (3 w rzędzie).
 
