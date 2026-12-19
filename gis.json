@@ -1,6 +1,16 @@
 {
- "checked": "2026-12-18",
+ "checked": "2026-12-19",
  "items": [
+  {
+   "date": "2026-12-18",
+   "title": "Aktualizacja ostrzeżenia publicznego z dnia 26.11.2026 dotyczącego żywności: wykrycie obecności bakterii Listeria monocytogenes w filetach śledziowych w oleju",
+   "url": "https://www.gov.pl/web/gis/aktualizacja-ostrzezenia-publicznego-z-dnia-26112026-dotyczacego-zywnosci-wykrycie-obecnosci-bakterii-listeria-monocytogenes-w-filetach-sledziowych-w-oleju"
+  },
+  {
+   "date": "2026-12-18",
+   "title": "Ostrzeżenie publiczne dotyczące żywności: stwierdzenie tetrahydrokannabinolu (THC) i kanabidiolu (CBD) w suplementach diety",
+   "url": "https://www.gov.pl/web/gis/ostrzezenie-publiczne-dotyczace-zywnosci-stwierdzenie-tetrahydrokannabinolu-thc-i-kanabidiolu-cbd-w-suplementach-diety"
+  },
   {
    "date": "2026-12-07",
    "title": "Ostrzeżenie publiczne dotyczące wyrobu do kontaktu z żywnością: migracja ołowiu z talerzy obiadowych",
@@ -90,16 +100,6 @@
    "date": "2026-09-10",
    "title": "Ostrzeżenie publiczne dotyczące żywności: alkaloidy pirolizydynowe w określonej partii herbatki ziołowej z pokrzywy",
    "url": "https://www.gov.pl/web/gis/ostrzezenie-publiczne-dotyczace-zywnosci-alkaloidy-pirolizydynowe-w-okreslonej-partii-herbatki-ziolowej-z-pokrzywy3"
-  },
-  {
-   "date": "2026-09-09",
-   "title": "Ostrzeżenie publiczne dotyczące żywności: wykrycie obecności bakterii Listeria monocytogenes w jednej partii sera podpuszczkowego",
-   "url": "https://www.gov.pl/web/gis/ostrzezenie-publiczne-dotyczace-zywnosci-wykrycie-obecnosci-bakterii-listeria-monocytogenes-w-jednej-partii-sera-podpuszczkowego2"
-  },
-  {
-   "date": "2026-08-31",
-   "title": "Ostrzeżenie publiczne dotyczące żywności: Możliwa obecność fragmentów szkła w jednej partii sosu bolońskiego",
-   "url": "https://www.gov.pl/web/gis/ostrzezenie-publiczne-dotyczace-zywnosci-mozliwa-obecnosc-fragmentow-szkla-w-jednej-partii-sosu-bolonskiego"
   }
  ]
 }
