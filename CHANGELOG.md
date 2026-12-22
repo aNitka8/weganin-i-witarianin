@@ -1,5 +1,8 @@
 # Historia zmian
 
+## v0.30.0 (22.12.2026)
+- Nowy przepis: Konfitura z dyni, jabłek i pomarańczy (mało cukru), wegańska, dział Desery.
+
 ## v0.29.0 (17.12.2026)
 - Czytnik i tłumacz na pierwszej stronie: zdjęcie menu/etykiety/napisu → tłumaczenie na polski, ostrzeżenia, wymowa.
 
