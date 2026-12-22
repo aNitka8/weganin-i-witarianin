@@ -31,8 +31,12 @@ WIW.recipes.push(
   { id: 'f29', diet: 'fruit', cat: 'Przekąska', ico: '🍈', title: 'Sałatka melonowo-ogórkowa z miętą', time: 10, serv: 3, ing: ['½ melona', '1 ogórek', 'sok z 1 limonki', 'mięta', 'szczypta soli'], steps: ['Melona i ogórka pokrój w kostkę.', 'Wymieszaj z limonką, miętą i szczyptą soli.'] },
   { id: 'f30', diet: 'fruit', cat: 'Sosy i dipy', ico: '🌰', title: 'Krem z daktyli i orzechów do smarowania', time: 10, serv: 8, ing: ['1 szklanka daktyli', '1 szklanka orzechów laskowych', '¼ szklanki wody', 'szczypta soli'], steps: ['Orzechy zmiel na masło, dodaj daktyle i wodę.', 'Miksuj na gładki krem. Podaj z owocami.'] }
 );
+WIW.recipes.push(
+  { id: 'v33', diet: 'vegan', cat: 'Deser', ico: '🎃', title: 'Konfitura z dyni, jabłek i pomarańczy (mało cukru)', time: 50, serv: 12, ing: ['500 g dyni (obranej, w kostkę)', '300 g jabłek (obranych, najlepiej kwaskowatych)', '1 pomarańcza: sok i skórka bez białej części', 'sok z ½ cytryny', '50–80 g cukru trzcinowego lub 3–4 łyżki syropu klonowego', '1 łyżeczka cynamonu', 'szczypta imbiru i wanilii'], steps: ['Dynię i jabłka gotuj z sokiem pomarańczowym i 50 ml wody pod przykryciem 25 minut, aż będą miękkie. Mieszaj.', 'Rozgnieć widelcem albo zmiksuj.', 'Dodaj skórkę, sok z cytryny, słodzik i przyprawy. Gotuj 10–15 minut, aż zgęstnieje. Łyżka na zimnym talerzu nie powinna spływać.', 'Przełóż do wyparzonych słoików. Trzymaj w lodówce 1–2 tygodnie albo zamroź w małych porcjach. Nie wekuj: dynia ma mało kwasu, a cukru jest mało.'] }
+);
+Object.assign(WIW.macro, { v33:[12,0,9] });
 Object.assign(WIW.nutri, {
- v29:[90,2],v30:[110,4],v31:[150,0],v32:[70,2],r29:[90,3],r30:[110,1],r31:[160,4],r32:[70,1],
+ v33:[50,1],v29:[90,2],v30:[110,4],v31:[150,0],v32:[70,2],r29:[90,3],r30:[110,1],r31:[160,4],r32:[70,1],
  g21:[80,5],g22:[170,5],g23:[160,7],g24:[160,6],g25:[420,16],g26:[330,13],g27:[260,16],g28:[360,19],g29:[480,14],g30:[390,9],
  f21:[60,1],f22:[15,0],f23:[110,1],f24:[90,1],f25:[230,4],f26:[170,2],f27:[130,1],f28:[230,5],f29:[70,1],f30:[210,4]
 });
